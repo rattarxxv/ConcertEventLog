@@ -492,6 +492,19 @@ dialog.wr::backdrop{background:#050E16}
 .wr-shr:focus-visible{outline:3px solid #F4A9C1;outline-offset:2px}
 .wr-stage.lt-now .wr-shr{background:rgba(14,36,52,.1);color:#0E2434;box-shadow:inset 0 0 0 1px rgba(14,36,52,.22)}
 .wr-stage.end .wr-shr{display:none}
+/* the whole story as one video */
+.wr-shrs{position:absolute;z-index:6;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;justify-content:center;gap:10px;pointer-events:none}
+.wr-shrs .wr-shr{position:static;transform:none;pointer-events:auto}
+#vidDlg [hidden]{display:none}
+.vd-opts{display:grid;gap:4px;margin:14px 0 0}
+.vd-opts label{display:flex;align-items:center;gap:12px;min-height:48px;font-size:1rem;cursor:pointer}
+.vd-opts input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.vd-prev{display:grid;justify-content:center}
+.vd-prev canvas,.vd-prev video{display:block;height:min(52vh,480px);aspect-ratio:9/16;border-radius:16px;background:#0A2636}
+.vd-bar{height:8px;margin:16px 0 8px;border-radius:4px;background:var(--field-line);overflow:hidden}
+.vd-bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--accent-grad)}
+#vidDlg .hint{text-align:center}
+#vidDlg #vdAsk .hint{text-align:left;margin:0}
 .wr-stage.lt-now .wr-bars i{background:rgba(14,36,52,.18)}
 .wr-stage.lt-now .wr-bars b{background:#0E2434}
 .wr-top{position:absolute;z-index:6;left:16px;right:8px;top:calc(env(safe-area-inset-top,0px) + 22px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
@@ -1220,6 +1233,33 @@ try { var sp = JSON.parse(localStorage.getItem('all.special') || 'null'), d = ne
   <div class="sheet-body" id="artistBody"></div>
 </dialog>
 
+<dialog id="vidDlg" class="sheet" aria-labelledby="vidTitle">
+  <div class="sheet-head"><h2 id="vidTitle">Share all as a video</h2><button type="button" class="icon-btn" id="vdClose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body">
+    <div id="vdAsk">
+      <p class="hint" id="vdAbout"></p>
+      <div class="vd-opts">
+        <label id="vdMoneyL"><input type="checkbox" id="vdMoney" checked>Include what I spent</label>
+        <label id="vdMemL"><input type="checkbox" id="vdMem" checked>Include the memory I wrote</label>
+      </div>
+    </div>
+    <div id="vdWork" hidden>
+      <div class="vd-prev"><canvas id="vdCv" width="720" height="1280" aria-hidden="true"></canvas></div>
+      <div class="vd-bar" role="progressbar" aria-label="Making the video" aria-valuemin="0" aria-valuemax="100"><i id="vdFill"></i></div>
+      <p class="hint" id="vdPct" aria-live="off"></p>
+    </div>
+    <div id="vdDone" hidden>
+      <div class="vd-prev"><video id="vdVid" controls playsinline loop muted></video></div>
+      <p class="hint" id="vdSize"></p>
+    </div>
+    <p class="form-err" id="vdErr" role="alert" hidden></p>
+  </div>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-ghost" id="vdCancel" hidden>Cancel</button>
+    <button type="button" class="btn btn-ghost" id="vdSave" hidden>Save video</button>
+    <button type="button" class="btn btn-primary" id="vdGo">Make the video</button>
+  </div>
+</dialog>
 <dialog id="shareDlg" class="sheet" aria-labelledby="shareTitle">
   <div class="sheet-head"><h2 id="shareTitle">Share</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sheet-body">
@@ -1238,7 +1278,7 @@ try { var sp = JSON.parse(localStorage.getItem('all.special') || 'null'), d = ne
     <div class="wr-bars" id="wrBars" aria-hidden="true"></div>
     <div class="wr-top"><span id="wrTag"></span><button type="button" class="wr-x" id="wrClose" aria-label="Close Wrapped"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="wrSlides"></div>
-    <button type="button" class="wr-shr" id="wrShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share this</button>
+    <div class="wr-shrs"><button type="button" class="wr-shr" id="wrShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share this</button><button type="button" class="wr-shr" data-wr-video=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.200v5.600l4.800-2.800z" fill="currentColor"/></svg>Share all</button></div>
     <p class="vh" id="wrLive" aria-live="polite"></p>
   </div>
 </dialog>
@@ -1303,7 +1343,7 @@ try { var sp = JSON.parse(localStorage.getItem('all.special') || 'null'), d = ne
       <button type="button" class="btn btn-ghost" id="bkInstallBtn">Install app on this phone</button>
     </section>
     <p class="form-err" id="bkErr" role="alert" hidden></p>
-    <p class="hint app-ver">App version JE20261226W35EL</p>
+    <p class="hint app-ver">App version JE20261226W36EL</p>
   </div>
 </dialog>
 
@@ -2478,10 +2518,10 @@ function wrapCardHTML(){
   return `<div class="wrap-card">
     <div class="wc-tx"><b>Year in Review</b><small>Play your year as a story, or make a story-size picture to post.</small></div>
     <div class="sp-years">${years.map(y => `<button type="button" class="fchip" data-wrap-year="${y}" aria-pressed="${y === wrapState.year}">${y}</button>`).join('')}</div>
-    <div class="wc-acts"><button type="button" class="btn btn-primary" data-wr-play="${esc(wrapState.year)}">Play my ${esc(wrapState.year)} Wrapped</button><button type="button" class="btn btn-ghost" data-wrap-make>Make the picture</button></div>
+    <div class="wc-acts"><button type="button" class="btn btn-primary" data-wr-play="${esc(wrapState.year)}">Play my ${esc(wrapState.year)} Wrapped</button><button type="button" class="btn btn-ghost" data-wr-video="${esc(wrapState.year)}">Share all as a video</button><button type="button" class="btn btn-ghost" data-wrap-make>Make the picture</button></div>
   </div>`;
 }
-async function wrapCanvas(year){
+async function wrapCanvas(year, noMoney){
   await fontsReady();
   const list = sortedAsc(store.items.filter(c => !isUpcoming(c) && isDate(c.date) && c.date.slice(0, 4) === year));
   const W = 1080, H = 1920, cv = document.createElement('canvas');
@@ -2527,7 +2567,7 @@ async function wrapCanvas(year){
   g.font = '600 46px ' + FB; g.globalAlpha = 0.85; g.fillText(list.length === 1 ? 'show' : 'shows', 90, 670); g.globalAlpha = 1;
   /* other currencies are listed under the main one, never converted */
   const others = Array.from(sums.entries()).filter(([k]) => k !== cur).sort((a, b) => b[1] - a[1]).map(([k, v]) => '+ ' + moneyFmt(k, v)).join('  ');
-  const stats = [['Artists', String(by.size)], ['Venues', String(vby.size)], ['Countries', String(countries.size || 0)], ['Spent', sums.size ? moneyFmt(cur, sums.get(cur) || 0) : '–', others]];
+  const stats = [['Artists', String(by.size)], ['Venues', String(vby.size)], ['Countries', String(countries.size || 0)], noMoney ? ['Days out', String(new Set(list.map(c => c.date)).size)] : ['Spent', sums.size ? moneyFmt(cur, sums.get(cur) || 0) : '–', others]];
   stats.forEach(([l, v, extra], i) => {
     const x = 80 + (i % 2) * 470, y = 740 + Math.floor(i / 2) * 190;
     g.fillStyle = 'rgba(255,255,255,.1)'; rr(g, x, y, 440, 160, 28); g.fill();
@@ -2769,7 +2809,7 @@ function wrSlides(d){
   add('outro', wrIn(0, `<div class="wr-k">That was your ${Y}</div>`) + wrIn(1, `<h2 class="wr-h">${d.topX ? `${esc(p.t)}, powered by ${esc(d.topX.name)}` : esc(p.t)}</h2>`)
     + wrIn(2, `<div class="wr-tiles"><div class="wr-tile"><small>Shows</small><b>${d.n}</b></div><div class="wr-tile"><small>Artists</small><b>${d.artists.length}</b></div><div class="wr-tile"><small>Venues</small><b>${d.venues.length}</b></div><div class="wr-tile"><small>${spent ? 'Spent' : 'Days out'}</small><b>${esc(spent || String(d.days))}</b></div></div>`)
     + wrIn(3, `<p class="wr-p">First: <b>${esc(str(d.first.artist))}</b>, ${esc(fmtDate(d.first.date))}${d.last !== d.first ? `<br>Latest: <b>${esc(str(d.last.artist))}</b>, ${esc(fmtDate(d.last.date))}` : ''}</p>`)
-    + wrIn(4, `<div class="wr-btns"><button type="button" class="btn wr-main" data-wr-share>Share my ${Y} picture</button><button type="button" class="btn wr-ghost" data-wr-again>Watch again</button></div>`));
+    + wrIn(4, `<div class="wr-btns"><button type="button" class="btn wr-main" data-wr-video="${Y}">Share all as a video</button><button type="button" class="btn wr-ghost" data-wr-share>Share my ${Y} picture</button><button type="button" class="btn wr-ghost" data-wr-again>Watch again</button></div>`));
   return S;
 }
 function wrRender(){
@@ -2915,18 +2955,19 @@ function wrPara(g, text, x, y, maxW, lh, maxLines){
   L.forEach((l, i) => g.fillText(l, x, y + i * lh));
   return y + L.length * lh;
 }
-async function wrDraw(k){
+/* o: {cv, grow} draws only the words and shapes, on a clear canvas, for the video. No waiting inside but for photos */
+async function wrDraw(k, o){
   const d = wr.d, P = WR_CV[k], lt = WR_PAL[k].c === 'lt';
-  const W = 1080, H = 1920, X = 96, MW = W - X * 2, cv = document.createElement('canvas');
-  cv.width = W; cv.height = H;
+  const W = 1080, H = 1920, X = 96, MW = W - X * 2, cv = o ? o.cv : document.createElement('canvas'), GR = o ? o.grow : 1;
   const g = cv.getContext('2d');
-  await fontsReady();
+  if (o) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); }
+  else { cv.width = W; cv.height = H; await fontsReady(); }
   const FG = lt ? '#0E2434' : '#FFFFFF', SOFT = lt ? 'rgba(14,36,52,.74)' : 'rgba(255,255,255,.78)', TILE = lt ? 'rgba(255,255,255,.45)' : 'rgba(255,255,255,.1)';
   let bg = g.createLinearGradient(W * 0.3, 0, W * 0.7, H);
   P.bg.forEach((c, i) => bg.addColorStop(i / Math.max(1, P.bg.length - 1), c));
-  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  if (!o) { g.fillStyle = bg; g.fillRect(0, 0, W, H); }
   const PAL = WR_PAL[k];
-  [[W * 0.05, H * 0.25, PAL.o1], [W * 0.95, H * 0.82, PAL.o2]].forEach(([x, y, c]) => { const gl = g.createRadialGradient(x, y, 10, x, y, 620); gl.addColorStop(0, hexA(c, 0.62)); gl.addColorStop(1, hexA(c, 0)); g.fillStyle = gl; g.fillRect(0, 0, W, H); });
+  if (!o) [[W * 0.05, H * 0.25, PAL.o1], [W * 0.95, H * 0.82, PAL.o2]].forEach(([x, y, c]) => { const gl = g.createRadialGradient(x, y, 10, x, y, 620); gl.addColorStop(0, hexA(c, 0.62)); gl.addColorStop(1, hexA(c, 0)); g.fillStyle = gl; g.fillRect(0, 0, W, H); });
   const grad = (x0, x1) => { const gg = g.createLinearGradient(x0, 0, x1, 0); P.g.forEach((c, i) => gg.addColorStop(i / Math.max(1, P.g.length - 1), c)); return gg; };
   const font = (w, px) => { g.font = w + ' ' + px + 'px ' + FD; };
   const kick = (t, y, c) => { font('600', 46); g.fillStyle = SOFT; g.textAlign = c ? 'center' : 'left'; g.fillText(t, c ? W / 2 : X, y); g.textAlign = 'left'; };
@@ -2937,7 +2978,7 @@ async function wrDraw(k){
     items.forEach((r, i) => {
       const y = y0 + i * (hgt + gap);
       g.fillStyle = TILE; rr(g, X, y, MW, hgt, 34); g.fill();
-      g.save(); rr(g, X, y, MW, hgt, 34); g.clip(); g.fillStyle = hexA(color, 0.34); g.fillRect(X, y, MW * r.n / mx, hgt); g.restore();
+      g.save(); rr(g, X, y, MW, hgt, 34); g.clip(); g.fillStyle = hexA(color, 0.34); g.fillRect(X, y, MW * r.n / mx * GR, hgt); g.restore();
       g.fillStyle = FG; font('700', 54); g.textAlign = 'center'; g.fillText(String(i + 1), X + 66, y + hgt / 2 + 19);
       g.textAlign = 'right'; font('700', 48); const ct = r.ct; g.fillText(ct, X + MW - 36, y + hgt / 2 + 17); const cw = g.measureText(ct).width;
       g.textAlign = 'left'; g.fillText(fitText(g, r.name, MW - 170 - cw - 40, i ? 48 : 56, i ? '600' : '700', FD, 30), X + 130, y + hgt / 2 + 17);
@@ -2961,7 +3002,7 @@ async function wrDraw(k){
     para('My year in shows, fancons and fan meetings.', 1360);
   } else if (k === 'count') {
     kick('This year I went to', 700);
-    big(String(d.n), 1160, 520, 240);
+    big(String(Math.round(d.n * GR)), 1160, 520, 240);
     g.fillStyle = FG; font('700', 120); g.fillText(d.n === 1 ? 'show' : 'shows', X, 1320);
     para([d.artists.length ? 'Across ' + plural(d.artists.length, 'artist') : '', d.days !== d.n ? 'on ' + plural(d.days, 'day') : ''].filter(Boolean).join(' ') + '.', 1430);
   } else if (k === 'top' && d.topX) {
@@ -2992,7 +3033,7 @@ async function wrDraw(k){
     para(plural(mx, 'show') + (his.length > 1 && his.length <= 3 ? ' in each' : ' in ' + nm) + '. I went out in ' + (active === 12 ? 'every single month' : plural(active, 'month')) + ' of ' + Y + '.', 860);
     const top = 1100, bot = 1640, gap = 14, bw = (MW - gap * 11) / 12;
     d.months.forEach((n, i) => {
-      const h = Math.max(16, (bot - top) * (mx ? n / mx : 0)), x = X + i * (bw + gap), hi = his.indexOf(i) !== -1;
+      const h = Math.max(16, (bot - top) * (mx ? n / mx : 0) * GR), x = X + i * (bw + gap), hi = his.indexOf(i) !== -1;
       if (hi) { const vg = g.createLinearGradient(0, bot - h, 0, bot); P.g.forEach((c, j) => vg.addColorStop(j / Math.max(1, P.g.length - 1), c)); g.fillStyle = vg; } else g.fillStyle = 'rgba(255,255,255,.18)';
       rr(g, x, bot - h, bw, h, Math.min(16, h / 2)); g.fill();
       g.textAlign = 'center';
@@ -3012,7 +3053,7 @@ async function wrDraw(k){
       d.countries.size >= 2 ? {l:'Countries', v:String(d.countries.size)} : d.provinces.size ? {l:d.provinces.size === 1 ? 'Province' : 'Provinces', v:String(d.provinces.size)} : {l:'Days out', v:String(d.days)}], y + 200);
   } else if (k === 'route' && d.route) {
     const R = d.route, V = {w:W, h:H, l:120, r:120, t:560, b:640};
-    wmPaint(g, V, R, {cam:wmFit([].concat(...R.legs.map(l => l.pts)), V, 160), all:true}, 2.6);
+    if (!o) wmPaint(g, V, R, {cam:wmFit([].concat(...R.legs.map(l => l.pts)), V, 160), all:true}, 2.6);
     const sh = g.createLinearGradient(0, 0, 0, H);
     [[0, .92], [.2, .7], [.32, 0], [.64, 0], [.76, .8], [1, .95]].forEach(([p, a]) => sh.addColorStop(p, 'rgba(5,18,28,' + a + ')'));
     g.fillStyle = sh; g.fillRect(0, 0, W, H);
@@ -3082,6 +3123,248 @@ async function wrDraw(k){
     finally { b.disabled = false; }
   });
 })();
+
+/* ---------- Wrapped: the whole story as one video ----------
+   Every screen is drawn on a canvas with the same pictures as "Share this", moving in block by block, and written
+   to an MP4 on this device (nothing is uploaded). WebCodecs makes it as fast as the phone can draw; where that is
+   missing, the canvas is recorded while it plays. No sound. */
+const WV_W = 720, WV_H = 1280, WV_FPS = 30, WV_S = WV_W / 1080;
+const WV_SEC = {intro:2.4, count:2.8, top:3.2, rank:3.4, months:3.4, venues:2.8, types:3, money:3.2, memory:4.6, fan:3.4, outro:4.6};
+const WV_GROW = {count:1.1, rank:1, months:1, types:1};
+const wvCanvas = () => { const c = document.createElement('canvas'); c.width = WV_W; c.height = WV_H; return c; };
+const wvOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+/* rows of the picture that hold something, split where there is empty space: each block moves in on its own */
+function wvBlocks(cv){
+  const w = 90, h = 320, s = document.createElement('canvas'); s.width = w; s.height = h;
+  const g = s.getContext('2d', {willReadFrequently:true}); g.drawImage(cv, 0, 0, w, h);
+  const px = g.getImageData(0, 0, w, h).data, out = [];
+  let from = -1, gap = 0;
+  for (let y = 0; y <= h; y++) {
+    let any = false;
+    if (y < h) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 6) { any = true; break; }
+    if (any) { if (from < 0) from = y; gap = 0; }
+    else if (from >= 0 && (++gap > 2 || y === h)) { out.push([from, y - gap + 1]); from = -1; gap = 0; }
+  }
+  const k = WV_H / h;
+  return out.map(([a, b], i) => { const lo = i ? (out[i - 1][1] + a) / 2 : 0, hi = i < out.length - 1 ? (b + out[i + 1][0]) / 2 : h; return [Math.round(lo * k), Math.round(hi * k)]; });
+}
+function wvBg(g, k, t){
+  const P = WR_CV[k], L = WR_PAL[k], W = WV_W, H = WV_H, bg = g.createLinearGradient(W * 0.3, 0, W * 0.7, H);
+  P.bg.forEach((c, i) => bg.addColorStop(i / Math.max(1, P.bg.length - 1), c));
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const a = Math.sin(t * 0.7) * 46, b = Math.cos(t * 0.55) * 52;
+  [[W * 0.05 + a, H * 0.25 - b, L.o1], [W * 0.95 - b, H * 0.82 + a, L.o2]].forEach(([x, y, c]) => { const gl = g.createRadialGradient(x, y, 6, x, y, 413); gl.addColorStop(0, hexA(c, 0.62)); gl.addColorStop(1, hexA(c, 0)); g.fillStyle = gl; g.fillRect(0, 0, W, H); });
+}
+/* one leg of the trip, with the plane-screen panel drawn in */
+function wvLeg(g, R, i, p, img){
+  const l = R.legs[i], c = l.b.shows[0], W = WV_W, S = WV_S;
+  let sh = g.createLinearGradient(0, 0, 0, WV_H);
+  [[0, .9], [.24, 0], [.6, 0], [1, .85]].forEach(([q, a]) => sh.addColorStop(q, 'rgba(5,18,28,' + a + ')'));
+  g.fillStyle = sh; g.fillRect(0, 0, W, WV_H);
+  g.save(); g.scale(S, S); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.font = '600 44px ' + FD; g.fillStyle = 'rgba(255,255,255,.78)'; g.fillText('My ' + wr.year + ' on the map', 80, 230);
+  g.fillStyle = '#fff'; g.fillText(fitText(g, l.b.home ? 'Heading home' : (l.air ? 'Flying to ' : 'Driving to ') + l.bn, 920, 88, '700', FD, 46), 80, 330);
+  const X = 64, Y = 1290, PW = 952, PH = 400;
+  g.fillStyle = 'rgba(9,32,46,.9)'; rr(g, X, Y, PW, PH, 56); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#fff'; g.fillText(fitText(g, l.an, 380, 50, '700', FD, 30), X + 44, Y + 88);
+  g.textAlign = 'right'; g.fillText(fitText(g, l.bn, 380, 50, '700', FD, 30), X + PW - 44, Y + 88); g.textAlign = 'left';
+  g.save(); g.translate(X + PW / 2, Y + 72); g.fillStyle = '#F4A9C1';
+  if (l.air) { g.scale(1.15, 1.15); g.rotate(Math.PI / 2); g.fill(new Path2D(WM_PLANE)); } else { g.scale(3, 3); g.translate(-12, -12); g.fill(new Path2D(WM_CARP), 'evenodd'); }
+  g.restore();
+  g.fillStyle = 'rgba(255,255,255,.18)'; rr(g, X + 44, Y + 128, PW - 88, 14, 7); g.fill();
+  if (p > 0.005) { const bw = Math.max(14, (PW - 88) * p), gr = g.createLinearGradient(X, 0, X + PW, 0); gr.addColorStop(0, '#F4A9C1'); gr.addColorStop(1, '#C9B6F2'); g.fillStyle = gr; rr(g, X + 44, Y + 128, bw, 14, 7); g.fill(); }
+  g.font = '500 38px ' + FB; g.fillStyle = 'rgba(255,255,255,.8)'; g.fillText('Trip ' + (i + 1) + ' of ' + R.legs.length, X + 44, Y + 200);
+  g.textAlign = 'right'; g.fillText(p >= 0.995 ? 'Arrived' : wmFmt(l.km * (1 - p)) + ' km to go', X + PW - 44, Y + 200); g.textAlign = 'left';
+  const tx = img ? X + 44 + 132 + 32 : X + 44, tw = PW - (tx - X) - 44;
+  if (img) { g.save(); rr(g, X + 44, Y + 232, 132, 132, 28); g.clip(); drawCover(g, img, X + 44, Y + 232, 132, 132, c.coverPos); g.restore(); }
+  g.fillStyle = '#fff'; g.fillText(fitText(g, c ? (str(c.artist) || str(c.title)) + (l.b.shows.length > 1 ? ' · ' + l.b.shows.length + ' shows' : '') : 'Home', tw, 46, '700', FD, 30), tx, Y + 290);
+  g.fillStyle = 'rgba(255,255,255,.8)'; g.fillText(fitText(g, c ? fmtDate(c.date) + (c.venue ? ', ' + str(c.venue) : '') : 'Until the next show', tw, 38, '500', FB, 26), tx, Y + 346);
+  g.restore();
+}
+/* prepares every screen; returns {dur, draw(g, seconds)} */
+async function wvStory(opts){
+  await fontsReady();
+  const segs = []; let at = 0;
+  for (const {k} of wr.slides) {
+    if ((k === 'money' && !opts.money) || (k === 'memory' && !opts.memory)) continue;
+    const s = {k, at};
+    if (k === 'outro') { s.pic = await wrapCanvas(wr.year, !opts.money); s.sec = WV_SEC.outro; }
+    else {
+      s.fg = wvCanvas(); await wrDraw(k, {cv:s.fg, grow:1}); s.blocks = wvBlocks(s.fg);
+      if (k === 'route') {
+        const R = wr.d.route, f = Math.min(1, 14000 / R.total);
+        s.ms = R.legs.map(l => l.ms * f); s.trip = s.ms.reduce((a, b) => a + b, 0) / 1000; s.sec = s.trip + 4.4;
+        const V = {w:WV_W, h:WV_H, l:112, r:112, t:270, b:470};
+        s.V = V; s.cams = R.legs.map(l => wmFit(l.pts, V, l.air ? 11 : 110));
+        /* the last view is the "Share this" picture, seen from the panel's camera */
+        const E = {w:WV_W, h:WV_H, l:120 * WV_S, r:120 * WV_S, t:560 * WV_S, b:640 * WV_S};
+        s.end = wmFit([].concat(...R.legs.map(l => l.pts)), E, 160 * WV_S); s.E = E;
+        s.imgs = []; for (const l of R.legs) s.imgs.push(l.b.shows[0] ? await loadImg(imgSrc(l.b.shows[0])) : null);
+      } else s.sec = WV_SEC[k] || 3;
+    }
+    at += s.sec; segs.push(s);
+  }
+  const paint = (g, s, t) => {
+    g.globalAlpha = 1;
+    if (s.k === 'outro') { const z = 1.05 - 0.05 * wvOut(t / s.sec); g.drawImage(s.pic, (WV_W - WV_W * z) / 2, (WV_H - WV_H * z) / 2, WV_W * z, WV_H * z); return; }
+    if (s.k === 'route') {
+      const R = wr.d.route; let i = 0, t0 = 0; const ms = t * 1000;
+      while (i < s.ms.length && ms >= t0 + s.ms[i]) { t0 += s.ms[i]; i++; }
+      if (i < s.ms.length) {
+        const q = (ms - t0) / s.ms[i], p = wmEase((q - 0.16) / 0.7);
+        wmPaint(g, s.V, R, {cam:i ? wmMix(s.cams[i - 1], s.cams[i], wmEase(q / 0.42)) : s.cams[0], i, p}, 1.85);
+        wvLeg(g, R, i, p, s.imgs[i]); return;
+      }
+      const q = wmEase((t - s.trip) / 1.3), last = s.cams[s.cams.length - 1], mixV = {w:WV_W, h:WV_H, l:s.V.l + (s.E.l - s.V.l) * q, r:s.V.r + (s.E.r - s.V.r) * q, t:s.V.t + (s.E.t - s.V.t) * q, b:s.V.b + (s.E.b - s.V.b) * q};
+      wmPaint(g, mixV, R, {cam:wmMix(last, s.end, q), all:true}, 1.75);
+      g.globalAlpha = wvOut((t - s.trip - 0.7) / 0.7); g.drawImage(s.fg, 0, 0); g.globalAlpha = 1; return;
+    }
+    wvBg(g, s.k, t);
+    const gr = WV_GROW[s.k];
+    if (gr && !s.full) { const q = wvOut((t - 0.35) / gr); wrDraw(s.k, {cv:s.fg, grow:q}); if (q >= 1) s.full = true; }
+    s.blocks.forEach(([a, b], n) => {
+      const q = wvOut((t - 0.12 - Math.min(n, 9) * 0.1) / 0.6);
+      if (q <= 0) return;
+      g.globalAlpha = q; g.drawImage(s.fg, 0, a, WV_W, b - a, 0, a + 34 * (1 - q), WV_W, b - a);
+    });
+    g.globalAlpha = 1;
+  };
+  const old = wvCanvas(); let cur = -1;
+  return {dur:at, draw(g, T){
+    let i = segs.length - 1; while (i > 0 && T < segs[i].at) i--;
+    const s = segs[i], t = T - s.at;
+    if (i !== cur) { if (cur >= 0) { old.getContext('2d').drawImage(g.canvas, 0, 0); if (segs[cur].fg) { segs[cur].fg.width = 0; segs[cur].fg = null; } } cur = i; }
+    paint(g, s, t);
+    if (i && t < 0.35) { g.globalAlpha = 1 - t / 0.35; g.drawImage(old, 0, 0); g.globalAlpha = 1; }
+  }};
+}
+/* the smallest MP4 that plays everywhere: one H.264 track, index first */
+function wvMp4(avcC, S, w, h, fps){
+  const TS = 90000, D = Math.round(TS / fps), te = new TextEncoder();
+  const cat = a => { let n = 0; a.forEach(x => { n += x.length; }); const o = new Uint8Array(n); let p = 0; a.forEach(x => { o.set(x, p); p += x.length; }); return o; };
+  const u32 = (...v) => { const b = new Uint8Array(v.length * 4), d = new DataView(b.buffer); v.forEach((x, i) => d.setUint32(i * 4, x >>> 0)); return b; };
+  const u16 = (...v) => { const b = new Uint8Array(v.length * 2), d = new DataView(b.buffer); v.forEach((x, i) => d.setUint16(i * 2, x)); return b; };
+  const box = (t, ...p) => { const c = cat(p); return cat([u32(c.length + 8), te.encode(t), c]); };
+  const M = [0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000], dur = S.length * D, ms = Math.round(S.length / fps * 1000);
+  const off = S.map((s, i) => Math.round(s.ts * TS / 1e6) - i * D), minOff = Math.min.apply(null, off), shift = off.map(o => o - minOff), reorder = shift.some(o => Math.abs(o) > 4);
+  const build = pos => {
+    const stbl = [box('stsd', u32(0, 1), box('avc1', u32(0), u16(0, 1), u32(0, 0, 0, 0), u16(w, h), u32(0x480000, 0x480000, 0), u16(1), new Uint8Array(32), u16(24, 0xFFFF), box('avcC', avcC))),
+      box('stts', u32(0, 1, S.length, D)), box('stss', u32(0, S.filter(s => s.key).length, ...S.map((s, i) => (s.key ? i + 1 : 0)).filter(Boolean))),
+      box('stsc', u32(0, 1, 1, S.length, 1)), box('stsz', u32(0, 0, S.length, ...S.map(s => s.data.length))), box('stco', u32(0, 1, pos))];
+    if (reorder) stbl.push(box('ctts', u32(0, S.length), u32(...[].concat(...shift.map(o => [1, o])))));
+    return box('moov', box('mvhd', u32(0, 0, 0, 1000, ms, 0x10000, 0x1000000, 0, 0, ...M, 0, 0, 0, 0, 0, 0, 2)),
+      box('trak', box('tkhd', u32(3, 0, 0, 1, 0, ms, 0, 0, 0, 0, ...M, w << 16, h << 16)),
+        box('mdia', box('mdhd', u32(0, 0, 0, TS, dur, 0x55C40000)), box('hdlr', u32(0, 0), te.encode('vide'), u32(0, 0, 0), te.encode('Video\0')),
+          box('minf', box('vmhd', u32(1, 0, 0)), box('dinf', box('dref', u32(0, 1), box('url ', u32(1)))), box('stbl', ...stbl)))));
+  };
+  const ftyp = box('ftyp', te.encode('isom'), u32(0x200), te.encode('isomiso2avc1mp41'));
+  const n = S.reduce((a, s) => a + s.data.length, 0), moov = build(ftyp.length + build(0).length + 8);
+  return new Blob([ftyp, moov, u32(n + 8), te.encode('mdat'), ...S.map(s => s.data)], {type:'video/mp4'});
+}
+const wvJob = {id:0, blob:null, url:'', file:null, busy:false};
+const wvBreath = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
+async function wvEncode(story, cv, live, step){
+  if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
+  let cfg = null;
+  for (const codec of ['avc1.640020', 'avc1.4D0020', 'avc1.42E020', 'avc1.42E01F']) {
+    const c = {codec, width:WV_W, height:WV_H, bitrate:5e6, framerate:WV_FPS, avc:{format:'avc'}};
+    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { cfg = c; break; } } catch (e) {}
+  }
+  if (!cfg) return null;
+  const S = []; let desc = null, bad = null;
+  const enc = new VideoEncoder({error:e => { bad = e; }, output:(ch, m) => { const d = m && m.decoderConfig && m.decoderConfig.description; if (d) desc = ArrayBuffer.isView(d) ? new Uint8Array(d.buffer, d.byteOffset, d.byteLength).slice() : new Uint8Array(d).slice(); const b = new Uint8Array(ch.byteLength); ch.copyTo(b); S.push({ts:ch.timestamp, key:ch.type === 'key', data:b}); }});
+  try {
+    enc.configure(cfg);
+    const g = cv.getContext('2d'), N = Math.round(story.dur * WV_FPS);
+    for (let f = 0; f < N; f++) {
+      if (!live()) return false;
+      if (bad) throw bad;
+      story.draw(g, f / WV_FPS);
+      const fr = new VideoFrame(cv, {timestamp:Math.round(f * 1e6 / WV_FPS), duration:Math.round(1e6 / WV_FPS), alpha:'discard'});
+      enc.encode(fr, {keyFrame:f % 60 === 0}); fr.close();
+      let wait = 0;
+      while (enc.encodeQueueSize > 6 && live() && !bad) { await new Promise(r => setTimeout(r, 4)); if (++wait > 5000) throw new Error('stuck'); }
+      if (f % 3 === 0) { step(f / N); await wvBreath(); }
+    }
+    await enc.flush();
+    if (bad || !desc || !S.length) throw bad || new Error('empty');
+    return wvMp4(desc, S, WV_W, WV_H, WV_FPS);
+  } finally { try { if (enc.state !== 'closed') enc.close(); } catch (e) {} }
+}
+async function wvRecord(story, cv, live, step){
+  if (typeof MediaRecorder === 'undefined' || !cv.captureStream) return null;
+  const type = ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+  if (!type) return null;
+  const g = cv.getContext('2d'); story.draw(g, 0);
+  const st = cv.captureStream(WV_FPS), rec = new MediaRecorder(st, {mimeType:type, videoBitsPerSecond:5e6}), parts = [];
+  rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  const end = new Promise(r => { rec.onstop = r; });
+  rec.start(1000);
+  let T = 0, last = performance.now(), ok = true;
+  await new Promise(res => { const fr = now => { if (!live()) { ok = false; res(); return; } T += Math.min(100, now - last) / 1000; last = now; if (T >= story.dur) { res(); return; } story.draw(g, T); step(T / story.dur); requestAnimationFrame(fr); }; requestAnimationFrame(fr); });
+  rec.stop(); await end; st.getTracks().forEach(t => t.stop());
+  return ok ? new Blob(parts, {type:type.split(';')[0]}) : false;
+}
+function vdShow(state){
+  $('#vdAsk').hidden = state !== 'ask'; $('#vdWork').hidden = state !== 'work'; $('#vdDone').hidden = state !== 'done';
+  $('#vdCancel').hidden = state !== 'work'; $('#vdGo').hidden = state === 'work';
+  const f = wvJob.file, can = state === 'done' && !!(f && navigator.canShare && navigator.share && navigator.canShare({files:[f]}));
+  $('#vdSave').hidden = state !== 'done' || (store.inClaude && !store.downloads);
+  $('#vdGo').textContent = state === 'done' ? 'Share video' : 'Make the video';
+  if (state === 'done') $('#vdGo').hidden = !can;
+  if (state !== 'done') { const v = $('#vdVid'); v.pause(); v.removeAttribute('src'); v.load(); }
+}
+function vdOpen(year){
+  if (!wr.open || wr.year !== year) { const d = wrData(year); if (!d.n) { toast('No shows in ' + year + ' yet.'); return; } wr.year = year; wr.d = d; wr.slides = wrSlides(d); }
+  const has = k => wr.slides.some(s => s.k === k);
+  $('#vdMoneyL').hidden = !has('money'); $('#vdMemL').hidden = !has('memory');
+  $('#vdAbout').textContent = 'Turns your whole ' + year + ' Wrapped into one video of about a minute that friends can play. It is made on this device and has no sound. Keep this screen open while it works.';
+  $('#vidTitle').textContent = 'Share all of ' + year + ' as a video';
+  setErr($('#vdErr'), '');
+  vdShow('ask');
+  $('#vidDlg').showModal();
+}
+async function vdMake(){
+  const id = ++wvJob.id, live = () => id === wvJob.id && $('#vidDlg').open, cv = $('#vdCv'), year = wr.year;
+  const step = p => { $('#vdFill').style.transform = `scaleX(${p})`; $('#vdPct').textContent = 'Making your video, ' + Math.round(p * 100) + '%'; $('.vd-bar').setAttribute('aria-valuenow', Math.round(p * 100)); };
+  const opts = {money:$('#vdMoney').checked, memory:$('#vdMem').checked};
+  setErr($('#vdErr'), ''); vdShow('work'); step(0);
+  let lock = null;
+  try { lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  try {
+    let blob = null;
+    try { blob = await wvEncode(await wvStory(opts), cv, live, step); } catch (e) { blob = null; }
+    if (blob === null && live()) blob = await wvRecord(await wvStory(opts), cv, live, step);
+    if (!live() || blob === false) return;
+    if (!blob || !blob.size) throw new Error('none');
+    if (wvJob.url) URL.revokeObjectURL(wvJob.url);
+    const ext = blob.type === 'video/webm' ? '.webm' : '.mp4';
+    wvJob.blob = blob; wvJob.url = URL.createObjectURL(blob); wvJob.file = new File([blob], 'my-' + year + '-wrapped' + ext, {type:blob.type});
+    vdShow('done');
+    const v = $('#vdVid'); v.src = wvJob.url; v.play().catch(() => {});
+    $('#vdSize').textContent = (blob.size / 1048576).toFixed(1) + ' MB' + ($('#vdSave').hidden && $('#vdGo').hidden ? '. Long-press the video to save it.' : '');
+  } catch (e) { if (live()) { vdShow('ask'); setErr($('#vdErr'), "This browser couldn't make the video. Try the latest Chrome, or share the screens one by one."); } }
+  finally { if (lock) lock.release().catch(() => {}); }
+}
+(function vdBind(){
+  const dlg = $('#vidDlg'), stage = $('#wrStage');
+  const hold = on => { if (!wr.open) return; wr.held = on; stage.classList.toggle('held', on); };
+  dlg.addEventListener('close', () => { wvJob.id++; vdShow('ask'); hold(false); });
+  dlg.addEventListener('click', e => e.stopPropagation());
+  $('#vdClose').addEventListener('click', () => dlg.close());
+  $('#vdCancel').addEventListener('click', () => { wvJob.id++; vdShow('ask'); });
+  $('#vdGo').addEventListener('click', async () => {
+    if ($('#vdDone').hidden) { vdMake(); return; }
+    try { await navigator.share({files:[wvJob.file], title:'My ' + wr.year + ' Wrapped'}); } catch (e) { if (!e || e.name !== 'AbortError') setErr($('#vdErr'), "Couldn't open the share sheet. Save the video instead."); }
+  });
+  $('#vdSave').addEventListener('click', async () => {
+    if (store.downloads) { try { await store.downloads.save({filename:wvJob.file.name, data:wvJob.blob}); } catch (e) { setErr($('#vdErr'), "The video wasn't saved."); } return; }
+    const a = document.createElement('a'); a.href = wvJob.url; a.download = wvJob.file.name; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000);
+  });
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-wr-video]'); if (!b) return; hold(true); vdOpen(b.getAttribute('data-wr-video') || wr.year); });
+})();
+
 
 /* ---------- spending summary ---------- */
 const spendState = {mode:'year', year:'all', open:null};
@@ -4533,9 +4816,10 @@ function wmCar(g, x, y, a, u){
   g.fillStyle = '#C8234F'; rr(g, -10, 19, 5.500, 2.500, 1); g.fill(); rr(g, 4.500, 19, 5.500, 2.500, 1); g.fill();
   g.restore();
 }
+const WM_CARP = 'M4 16.500H2.500A1.500 1.500 0 0 1 1 15v-2.500a2 2 0 0 1 1.600-2L6 9.800l2.600-3.500A3 3 0 0 1 11 5h4.200a3 3 0 0 1 2.300 1.100L20.500 9.800a3 3 0 0 1 2.500 3V15a1.500 1.500 0 0 1-1.500 1.500H20a2.750 2.750 0 0 1-5.500 0h-5a2.750 2.750 0 0 1-5.500 0zM8.500 9.500H12.500V7H11a1 1 0 0 0-.8.400zM14.300 9.500h3.700l-2-2.500a1 1 0 0 0-.8-.400h-.900z';
 const WM_IC = {
   air:'<svg viewBox="-32 -32 64 64" aria-hidden="true"><path transform="rotate(90)" d="' + WM_PLANE + '" fill="currentColor"/></svg>',
-  car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 16.500H2.500A1.500 1.500 0 0 1 1 15v-2.500a2 2 0 0 1 1.600-2L6 9.800l2.600-3.500A3 3 0 0 1 11 5h4.200a3 3 0 0 1 2.300 1.100L20.500 9.800a3 3 0 0 1 2.500 3V15a1.500 1.500 0 0 1-1.500 1.500H20a2.750 2.750 0 0 1-5.500 0h-5a2.750 2.750 0 0 1-5.500 0zM8.500 9.500H12.500V7H11a1 1 0 0 0-.8.400zM14.300 9.500h3.700l-2-2.500a1 1 0 0 0-.8-.400h-.900z"/></svg>'
+  car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + WM_CARP + '"/></svg>'
 };
 function wmTiles(R){
   const t = [];
