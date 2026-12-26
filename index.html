@@ -360,6 +360,156 @@ dialog.photo-dlg::backdrop{background:#000}
 .wc-tx b{font-family:var(--display);font-weight:700;font-size:1.2rem}
 .wc-tx small{color:var(--text-soft)}
 
+/* ---------- Wrapped: the year as a story ----------
+   VOICE: a party for your own year, loud and happy, one fact per screen.
+   IDEA: a year-end recap told in story screens you tap through, in Midnight Bloom's night sky colours.
+   PICTURE: one giant number or photo per screen, glowing orbs drifting behind it.
+   COLOUR: navy and violet nights alternate with pink, peach and lilac days; text is always plainly dark or light.
+   LAYOUT: one phone-size column, centred on bigger screens; progress bars on top, tap right for next, left for back. */
+.wr-banner{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:18px;padding:14px 16px 14px 14px;border-radius:22px;background:linear-gradient(135deg,#0B2130 0%,#2F2C63 55%,#7E5596 100%);color:#fff;box-shadow:var(--shadow)}
+.wr-banner::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,169,193,.45),transparent 70%);pointer-events:none}
+.wrb-art{position:relative;display:grid;place-items:center;width:78px;height:100px;border-radius:16px;background:linear-gradient(160deg,#F7C6D6 0%,#EE9DB7 55%,#F2C3AE 100%);color:#0E2434;font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:.9;text-align:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);transform:rotate(-4deg)}
+.wrb-art b{display:block}
+.wrb-tx{position:relative;z-index:1;display:grid;gap:2px;min-width:0}
+.wrb-tx small{color:rgba(255,255,255,.72);font-size:.82rem}
+.wrb-tx b{font-family:var(--display);font-weight:700;font-size:1.22rem;line-height:1.2}
+.wrb-tx p{margin:2px 0 0;color:rgba(255,255,255,.8);font-size:.9rem;line-height:1.45}
+.wrb-acts{display:flex;align-items:center;gap:16px;margin-top:10px}
+.wrb-acts .btn{min-height:44px;padding:10px 26px;border-radius:999px;background:#fff;color:#0E2434}
+.wr-banner .link-btn{color:rgba(255,255,255,.85)}
+.wc-acts{display:flex;flex-wrap:wrap;gap:10px}
+.wc-acts .btn{flex:1 1 180px}
+
+dialog.wr{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:#050E16;color:#fff;overflow:hidden}
+dialog.wr[open]{display:flex;justify-content:center}
+dialog.wr::backdrop{background:#050E16}
+.wr-stage{position:relative;width:100%;max-width:480px;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.wr-sl{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 78px) 28px calc(env(safe-area-inset-bottom,0px) + 88px);background:var(--bg);color:var(--fg);visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s}
+.wr-sl.on{visibility:visible;opacity:1;transition:opacity .4s}
+.wr-sl.dk{--fg:#FFFFFF;--soft:rgba(255,255,255,.76);--line:rgba(255,255,255,.16);--tile:rgba(255,255,255,.1)}
+.wr-sl.lt{--fg:#0E2434;--soft:rgba(14,36,52,.74);--line:rgba(14,36,52,.14);--tile:rgba(255,255,255,.42)}
+.wr-orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.75;pointer-events:none;animation:wrFloat 9s ease-in-out infinite alternate}
+.wr-orb.o1{width:78%;aspect-ratio:1;left:-24%;top:6%;background:var(--o1)}
+.wr-orb.o2{width:66%;aspect-ratio:1;right:-22%;bottom:4%;background:var(--o2);animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes wrFloat{to{transform:translate3d(26px,-34px,0) scale(1.14)}}
+.wr-spk{position:absolute;width:16px;height:16px;background:currentColor;color:var(--soft);opacity:.55;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);pointer-events:none}
+.wr-c{position:relative;z-index:1;display:grid;gap:14px;min-width:0}
+.wr-k{font-family:var(--display);font-weight:600;font-size:1.02rem;color:var(--soft)}
+.wr-h{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,8.6vw,42px);line-height:1.08;text-wrap:balance;overflow-wrap:anywhere}
+.wr-big{display:block;font-family:var(--display);font-weight:700;font-size:clamp(118px,40vw,196px);line-height:.88;letter-spacing:-.045em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em .08em 0;font-variant-numeric:tabular-nums}
+.wr-mid{display:block;font-family:var(--display);font-weight:700;font-size:clamp(50px,15vw,84px);line-height:.95;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em;overflow-wrap:anywhere}
+.wr-p{margin:0;font-size:1.08rem;line-height:1.5;color:var(--soft);max-width:34ch}
+.wr-p b{color:var(--fg)}
+.wr-in{opacity:0}
+.wr-sl.on .wr-in{animation:wrIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + 120ms)}
+@keyframes wrIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* intro */
+.wr-year{font-family:var(--display);font-weight:700;font-size:clamp(110px,36vw,180px);line-height:.85;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.wr-word{font-family:var(--display);font-weight:700;font-size:clamp(44px,14vw,70px);line-height:1;letter-spacing:-.02em}
+.wr-hint{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:.95rem}
+.wr-hint i{width:28px;height:28px;border-radius:50%;border:2px solid currentColor;animation:wrPulse 1.6s ease-in-out infinite}
+@keyframes wrPulse{50%{transform:scale(.7);opacity:.5}}
+/* the No. 1 */
+.wr-face{position:relative;width:min(62vw,250px);aspect-ratio:1;justify-self:center;border-radius:50%;padding:7px;background:var(--ring)}
+.wr-face img,.wr-face span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#123447;color:#fff;font-family:var(--display);font-weight:700;font-size:5rem;border:4px solid var(--bg0)}
+.wr-n1{position:absolute;right:-4px;bottom:4%;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#fff;color:#0E2434;font-family:var(--display);font-weight:700;font-size:1.35rem;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.wr-ctr{text-align:center;justify-items:center}
+/* ranked list and bars */
+.wr-list{display:grid;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.wr-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:8px 14px 8px 10px;border-radius:16px;background:var(--tile);position:relative;overflow:hidden}
+.wr-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--bar);opacity:.28;border-radius:inherit;transform-origin:left;transform:scaleX(0)}
+.wr-sl.on .wr-row::before{animation:wrGrow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + 300ms)}
+@keyframes wrGrow{to{transform:scaleX(1)}}
+.wr-row .rk{position:relative;font-family:var(--display);font-weight:700;font-size:1.5rem;text-align:center}
+.wr-row .nm{position:relative;font-weight:600;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wr-row .ct{position:relative;font-family:var(--display);font-weight:700;font-size:1.05rem;white-space:nowrap}
+.wr-row.top{min-height:70px}
+.wr-row.top .nm{font-size:1.2rem}
+/* months */
+.wr-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:5px;height:min(38vh,260px);margin-top:8px}
+.wr-mo{display:grid;grid-template-rows:1fr auto;gap:6px;height:100%;text-align:center}
+.wr-mo i{align-self:end;display:block;min-height:4px;height:var(--h);border-radius:8px 8px 4px 4px;background:var(--line);transform-origin:bottom;transform:scaleY(0)}
+.wr-mo.hi i{background:var(--grad)}
+.wr-mo small{font-size:.78rem;font-weight:600;color:var(--soft)}
+.wr-mo.hi small{color:var(--fg)}
+.wr-mo b{display:block;margin-bottom:4px;font-family:var(--display);font-size:.84rem;align-self:end}
+.wr-sl.on .wr-mo i{animation:wrRise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 45ms + 350ms)}
+@keyframes wrRise{to{transform:scaleY(1)}}
+/* tiles */
+.wr-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wr-tile{display:grid;gap:2px;padding:14px 16px;border-radius:18px;background:var(--tile);min-width:0}
+.wr-tile small{color:var(--soft);font-size:.86rem}
+.wr-tile b{font-family:var(--display);font-weight:700;font-size:clamp(24px,7vw,32px);line-height:1.1;overflow-wrap:anywhere}
+.wr-tile.wide{grid-column:1 / -1}
+/* memory */
+.wr-quote{position:relative;margin:22px 0 0;padding:22px 22px 20px;border-radius:22px;background:var(--tile);font-size:1.22rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.wr-quote::before{content:"\201C";position:absolute;left:14px;top:-34px;font-family:Georgia,serif;font-size:5.4rem;line-height:1;color:var(--o1)}
+/* fan type */
+.wr-badge{position:relative;justify-self:center;display:grid;place-items:center;width:min(58vw,220px);aspect-ratio:1;border-radius:50%;background:var(--grad);box-shadow:0 0 0 10px rgba(255,255,255,.08),0 0 60px -6px var(--o1)}
+.wr-badge svg{width:46%;height:46%;color:#0E2434}
+.wr-sl.on .wr-badge{animation:wrSpin 1.1s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes wrSpin{from{transform:scale(.3) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}
+/* the year on a map, like the screen on a plane: car inside a country, plane across a border */
+.wr-map{position:absolute;inset:0;z-index:1}
+.wr-map canvas{display:block;width:100%;height:100%}
+.wr-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,18,28,.86) 0%,rgba(5,18,28,0) 24%,rgba(5,18,28,0) 58%,rgba(5,18,28,.82) 100%)}
+.wr-map .wm-head{position:absolute;z-index:2;left:24px;right:24px;top:calc(env(safe-area-inset-top,0px) + 74px);display:grid;gap:2px}
+.wr-map .wr-h{font-size:clamp(26px,7.4vw,34px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wm-hud{position:absolute;z-index:2;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);display:grid;gap:12px;padding:16px;border-radius:22px;background:rgba(9,32,46,.88);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.wm-rt{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:1.12rem;line-height:1.2}
+.wm-rt span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.wm-rt span:last-child{text-align:right}
+.wm-rt svg{justify-self:center;width:28px;height:28px;color:#F4A9C1}
+.wm-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.wm-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#F4A9C1,#C9B6F2);transform-origin:left;transform:scaleX(0)}
+.wm-inf{display:flex;justify-content:space-between;gap:12px;color:rgba(255,255,255,.78);font-size:.92rem;font-variant-numeric:tabular-nums}
+.wm-stop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:52px}
+.wm-stop.nopic{grid-template-columns:minmax(0,1fr)}
+.wm-stop img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.wm-stop b,.wm-stop small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wm-stop small{color:rgba(255,255,255,.78);font-size:.9rem}
+.wm-hud .wr-tiles{gap:8px}
+.wm-hud .wr-tile{padding:10px 14px}
+.wm-hud .wr-tile b{font-size:clamp(20px,6vw,26px)}
+.wm-note{margin:0;color:rgba(255,255,255,.72);font-size:.84rem;line-height:1.4}
+@media (max-height:640px){.wm-hud{gap:8px;padding:12px}.wm-stop{min-height:44px}.wm-stop img{width:44px;height:44px}}
+/* last screen */
+.wr-btns{display:grid;gap:10px;margin-top:6px}
+.wr-btns .btn{min-height:50px;border-radius:999px;font-size:1rem}
+.wr-btns .wr-main{background:#fff;color:#0E2434}
+.wr-btns .wr-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+/* top: progress bars and close */
+.wr-bars{position:absolute;z-index:5;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;gap:4px;pointer-events:none}
+.wr-bars i{flex:1;height:3.5px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.wr-bars b{display:block;height:100%;width:0;border-radius:inherit;background:#fff}
+.wr-bars b.done{width:100%}
+.wr-bars b.cur{animation:wrBar var(--dur,7s) linear forwards}
+.wr-stage.held .wr-bars b.cur,.wr-stage.held .wr-orb{animation-play-state:paused}
+@keyframes wrBar{to{width:100%}}
+.wr-shr{position:absolute;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px 0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:600 .98rem/1 var(--display);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.wr-shr svg{width:20px;height:20px}
+.wr-shr:disabled{opacity:.6}
+.wr-shr:focus-visible{outline:3px solid #F4A9C1;outline-offset:2px}
+.wr-stage.lt-now .wr-shr{background:rgba(14,36,52,.1);color:#0E2434;box-shadow:inset 0 0 0 1px rgba(14,36,52,.22)}
+.wr-stage.end .wr-shr{display:none}
+.wr-stage.lt-now .wr-bars i{background:rgba(14,36,52,.18)}
+.wr-stage.lt-now .wr-bars b{background:#0E2434}
+.wr-top{position:absolute;z-index:6;left:16px;right:8px;top:calc(env(safe-area-inset-top,0px) + 22px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.wr-top span{font-family:var(--display);font-weight:700;font-size:.95rem;color:#fff}
+.wr-stage.lt-now .wr-top span,.wr-stage.lt-now .wr-x{color:#0E2434}
+.wr-x{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.wr-x svg{width:24px;height:24px}
+.wr-x:focus-visible,.wr-btns .btn:focus-visible{outline:3px solid #F4A9C1;outline-offset:2px}
+@media (min-width:520px){.wr-stage{border-radius:0;box-shadow:0 0 0 1px rgba(255,255,255,.06)}}
+@media (max-height:640px){.wr-sl{padding-top:calc(env(safe-area-inset-top,0px) + 64px)}.wr-c{gap:10px}.wr-big{font-size:clamp(96px,30vw,150px)}.wr-months{height:30vh}}
+@media (prefers-reduced-motion:reduce){
+  .wr-sl,.wr-sl.on{transition:none}
+  .wr-sl.on .wr-in,.wr-sl.on .wr-badge{animation:none;opacity:1}
+  .wr-sl.on .wr-row::before,.wr-sl.on .wr-mo i{animation:none;transform:none}
+  .wr-orb,.wr-hint i{animation:none}
+  .wr-bars b.cur{animation:none;width:100%}
+}
+
 /* perforation (the empty-state ghost ticket) */
 .perf{position:relative;margin:0 18px;border-top:2px dashed var(--tk-line)}
 .perf::before,.perf::after{content:"";position:absolute;top:-10px;width:22px;height:22px;border-radius:50%;background:var(--notch)}
@@ -1083,6 +1233,16 @@ try { var sp = JSON.parse(localStorage.getItem('all.special') || 'null'), d = ne
 </dialog>
 
 
+<dialog id="wrDlg" class="wr" aria-label="Wrapped">
+  <div class="wr-stage" id="wrStage" role="group" aria-roledescription="story">
+    <div class="wr-bars" id="wrBars" aria-hidden="true"></div>
+    <div class="wr-top"><span id="wrTag"></span><button type="button" class="wr-x" id="wrClose" aria-label="Close Wrapped"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="wrSlides"></div>
+    <button type="button" class="wr-shr" id="wrShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share this</button>
+    <p class="vh" id="wrLive" aria-live="polite"></p>
+  </div>
+</dialog>
+
 <dialog id="viewDlg" class="sheet" aria-label="Details">
   <div class="view-bg" id="viewBg" aria-hidden="true"></div>
   <div class="sheet-head">
@@ -1132,13 +1292,18 @@ try { var sp = JSON.parse(localStorage.getItem('all.special') || 'null'), d = ne
       <h3 class="lbl">Venue list</h3>
       <p class="hint" id="vnInfo"></p>
     </section>
+    <section class="bk-sec" id="bkWidget" hidden>
+      <h3 class="lbl">Home screen widget</h3>
+      <p class="hint" id="wgInfo"></p>
+      <button type="button" class="btn btn-ghost" id="wgSend">Send to widget</button>
+    </section>
     <section class="bk-sec" id="bkInstall" hidden>
       <h3 class="lbl">App</h3>
       <p class="hint">Add Concert &amp; Event Log to your home screen so it opens like an app and your tickets are kept safer.</p>
       <button type="button" class="btn btn-ghost" id="bkInstallBtn">Install app on this phone</button>
     </section>
     <p class="form-err" id="bkErr" role="alert" hidden></p>
-    <p class="hint app-ver">App version JE20261218W32EL</p>
+    <p class="hint app-ver">App version JE20261226W35EL</p>
   </div>
 </dialog>
 
@@ -2022,7 +2187,7 @@ function render(){
   if (view === 'cal') { renderCal(up.concat(ps)); return; }
   if (view === 'spend') { renderSpend(up.concat(ps)); return; }
   if (view === 'passport') { renderPassport(up.concat(ps)); return; }
- let html = safetyCardHTML() + (filterCouple !== 'all' ? coupleCardHTML(filterCouple) : '') + salesCardHTML(up.concat(ps)) + (up.length ? nextUpHTML(up[0]) + sectionHTML('upcoming', 'Upcoming', up) : '');
+ let html = safetyCardHTML() + wrBannerHTML() + (filterCouple !== 'all' ? coupleCardHTML(filterCouple) : '') + salesCardHTML(up.concat(ps)) + (up.length ? nextUpHTML(up[0]) + sectionHTML('upcoming', 'Upcoming', up) : '');
   const groups = []; let cur = null;
   for (const c of ps) {
     const y = isDate(c.date) ? c.date.slice(0, 4) : '';
@@ -2311,9 +2476,9 @@ function wrapCardHTML(){
   if (!years.length) return '';
   if (!wrapState.year || years.indexOf(wrapState.year) === -1) wrapState.year = years[0];
   return `<div class="wrap-card">
-    <div class="wc-tx"><b>Year in Review</b><small>A story-size picture of your year, ready to post.</small></div>
+    <div class="wc-tx"><b>Year in Review</b><small>Play your year as a story, or make a story-size picture to post.</small></div>
     <div class="sp-years">${years.map(y => `<button type="button" class="fchip" data-wrap-year="${y}" aria-pressed="${y === wrapState.year}">${y}</button>`).join('')}</div>
-    <button type="button" class="btn btn-primary" data-wrap-make>Create my ${esc(wrapState.year)} picture</button>
+    <div class="wc-acts"><button type="button" class="btn btn-primary" data-wr-play="${esc(wrapState.year)}">Play my ${esc(wrapState.year)} Wrapped</button><button type="button" class="btn btn-ghost" data-wrap-make>Make the picture</button></div>
   </div>`;
 }
 async function wrapCanvas(year){
@@ -2447,6 +2612,477 @@ async function makeWrap(btn){
   finally { btn.disabled = false; btn.textContent = label; }
 }
 
+/* ---------- Wrapped: the year as a tap-through story ----------
+   A banner on the Tickets tab offers it in December (this year) and January (last year); the Year in Review
+   card in Spend plays any year. Each screen moves on by itself after a few seconds; tap right for next,
+   left for back, hold to pause. Only shows that have already happened count. */
+const WR_MS = 7000;
+const wr = {year:'', slides:[], i:0, open:false, holdT:0, downAt:0, downX:0, held:false};
+const wrReduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+function wrSeasonYear(){ const d = new Date(), m = d.getMonth(); return m === 11 ? String(d.getFullYear()) : m === 0 ? String(d.getFullYear() - 1) : ''; }
+const wrPast = year => sortedAsc(store.items.filter(c => !isUpcoming(c) && isDate(c.date) && c.date.slice(0, 4) === year));
+function wrBannerHTML(){
+  const y = wrSeasonYear();
+  if (!y) return '';
+  let hid = '';
+  try { hid = localStorage.getItem('all.wrHide') || ''; } catch (e) {}
+  if (hid === y) return '';
+  const n = wrPast(y).length;
+  if (!n) return '';
+  return `<section class="wr-banner" aria-label="${y} Wrapped">
+    <div class="wrb-art" aria-hidden="true"><b>${y.slice(0, 2)}<br>${y.slice(2)}</b></div>
+    <div class="wrb-tx"><small>Your year in shows</small><b>${y} Wrapped is here</b>
+      <p>${plural(n, 'show')}, your No. 1, your busiest month and your fan type, told as a story.</p>
+      <div class="wrb-acts"><button type="button" class="btn" data-wr-play="${y}">Play</button><button type="button" class="link-btn" data-wr-later="${y}">Later</button></div>
+    </div>
+  </section>`;
+}
+function wrData(year){
+  const list = wrPast(year);
+  const by = new Map();
+  list.forEach(c => { const k = norm(c.artist); if (!k) return; const e = by.get(k) || {name:str(c.artist).trim(), n:0, c, last:''}; e.n++; e.last = c.date; if (!imgSrc(e.c) && imgSrc(c)) e.c = c; by.set(k, e); });
+  const artists = Array.from(by.values()).sort((a, b) => b.n - a.n || (a.last < b.last ? 1 : -1));
+  const cby = new Map();
+  list.forEach(c => couplesOf(c).forEach(k => { const x = coupleBy(k); if (!x) return; const e = cby.get(k) || {name:x.n, col:x.c, col2:x.c2, photo:x.photo, pos:cplPos(x), n:0, c}; e.n++; if (!imgSrc(e.c) && imgSrc(c)) e.c = c; cby.set(k, e); }));
+  const topC0 = Array.from(cby.values()).sort((a, b) => b.n - a.n)[0];
+  const topA = artists[0];
+  /* same rule as the Year in Review picture: the top couple wins only when no artist was seen more often */
+  const topC = topC0 && (!topA || topC0.n >= topA.n) ? topC0 : null;
+  const months = new Array(12).fill(0);
+  list.forEach(c => { months[Number(c.date.slice(5, 7)) - 1]++; });
+  const vby = new Map();
+  list.forEach(c => { const k = norm(c.venue); if (!k) return; const e = vby.get(k) || {name:str(c.venue).trim(), n:0}; e.n++; vby.set(k, e); });
+  const venues = Array.from(vby.values()).sort((a, b) => b.n - a.n);
+  const countries = new Set(), provinces = new Set();
+  list.forEach(c => { const L = getLoc(c); if (L) { const p = placeOf(L.lat, L.lng); if (p.country) countries.add(p.country); if (p.province) provinces.add(p.province); } });
+  const cats = new Map();
+  list.forEach(c => cats.set(catOf(c), (cats.get(catOf(c)) || 0) + 1));
+  const sums = sumByCur(list), cur = sums.has('THB') || !sums.size ? 'THB' : Array.from(sums.keys())[0];
+  const paid = list.filter(c => priced(c) && curOf(c) === cur);
+  const dear = paid.slice().sort((a, b) => b.price - a.price)[0] || null;
+  const notes = list.filter(c => str(c.note).trim().length >= 8);
+  const later = store.items.filter(c => isUpcoming(c) && isDate(c.date) && c.date.slice(0, 4) === year).length;
+  return {year, list, n:list.length, days:new Set(list.map(c => c.date)).size, artists, topA, topC, topX:topC || topA, months, venues,
+    countries, provinces, cats, sums, cur, paid, dear, note:notes.length ? notes[Math.floor(Math.random() * notes.length)] : null, later,
+    first:list[0], last:list[list.length - 1]};
+}
+function wrPersona(d){
+  const meet = (d.cats.get('fancon') || 0) + (d.cats.get('fanmeeting') || 0) + (d.cats.get('fansign') || 0);
+  const share = d.topX ? d.topX.n / d.n : 0;
+  if (d.countries.size >= 2) return {t:'Show Traveller', p:`${d.countries.size} countries in one year. Your passport worked as hard as your ticket book.`, ic:'plane'};
+  if (d.n >= 12) return {t:'Showgoer of the Year', p:`${d.n} shows is about one every month. The venues know your face by now.`, ic:'crown'};
+  if (d.n >= 3 && share >= 0.5) return {t:'Ride or Die', p:`${Math.round(share * 100)}% of your year went to ${d.topX.name}. That is loyalty.`, ic:'heart'};
+  if (d.n >= 3 && meet / d.n >= 0.5) return {t:'Up-Close Fan', p:'Fancons, fan meetings and fan signs were most of your year. You like being close enough to wave.', ic:'wave'};
+  if (d.artists.length >= 5) return {t:'All-Fandom Explorer', p:`${d.artists.length} different artists. Your fandom has no borders.`, ic:'globe'};
+  return {t:'Quality over Quantity', p:'You picked your shows with care, and every one of them counted.', ic:'star'};
+}
+const WR_IC = {
+  plane:'<path d="M10.2 20.8 12 14l-6.6 2.2L4 14.8l7-4.4V5.5a1.5 1.5 0 0 1 3 0v4.9l7 4.4-1.4 1.4L13 14l1.8 6.8-2.3-.8z" fill="currentColor"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>',
+  heart:'<path d="M12 21C5.4 16.6 2 13 2 8.9 2 5.9 4.3 3.6 7.1 3.6c2 0 3.8 1.1 4.9 2.8 1.1-1.7 2.9-2.8 4.9-2.8 2.8 0 5.1 2.3 5.1 5.3 0 4.1-3.4 7.7-10 12.1z" fill="currentColor"/>',
+  wave:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13c0 4.4-3 8-7 8-3 0-4.6-1.6-6.2-4.4L2.6 14a1.6 1.6 0 0 1 2.7-1.7L8 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  globe:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/>',
+  star:'<path d="M12 1.8l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17l-6.2 3.7 1.6-7L2 9l7.1-.6z" fill="currentColor"/>'
+};
+/* colours of each screen: night ones and day ones take turns */
+const WR_PAL = {
+  intro:{c:'dk', bg:'linear-gradient(165deg,#0B2130 0%,#25285A 58%,#5A4F94 100%)', o1:'#EE9DB7', o2:'#6EC8E4', grad:'linear-gradient(100deg,#FFE3EE 0%,#F4A9C1 45%,#C9B6F2 100%)'},
+  count:{c:'lt', bg:'linear-gradient(165deg,#FAD3E0 0%,#EEA0BA 100%)', o1:'#FFF1E8', o2:'#B9A9EE', grad:'linear-gradient(100deg,#0E2434 0%,#3B3470 100%)'},
+  top:{c:'dk', bg:'linear-gradient(165deg,#1E1A44 0%,#4A3F86 100%)', o1:'#F4A9C1', o2:'#F2C3AE', grad:'linear-gradient(100deg,#FFFFFF 0%,#F4A9C1 100%)'},
+  rank:{c:'lt', bg:'linear-gradient(165deg,#FBE4D6 0%,#F2C3AE 100%)', o1:'#FFF6EF', o2:'#EE9DB7', grad:'linear-gradient(100deg,#0E2434 0%,#5A4F94 100%)', bar:'#EE6F98'},
+  months:{c:'dk', bg:'linear-gradient(165deg,#08202D 0%,#145066 100%)', o1:'#6EC8E4', o2:'#EE9DB7', grad:'linear-gradient(180deg,#FFE3EE 0%,#F4A9C1 100%)'},
+  venues:{c:'lt', bg:'linear-gradient(165deg,#E7E2FA 0%,#B9AFE8 100%)', o1:'#FFFFFF', o2:'#F4A9C1', grad:'linear-gradient(100deg,#0E2434 0%,#4A3F86 100%)'},
+  route:{c:'dk', bg:'#0A2636', o1:'#F4A9C1', o2:'#6EC8E4', grad:'linear-gradient(100deg,#FFFFFF 0%,#F4A9C1 100%)'},
+  types:{c:'dk', bg:'linear-gradient(165deg,#2A1236 0%,#6E3A72 100%)', o1:'#F4A9C1', o2:'#C9B6F2', grad:'linear-gradient(100deg,#FFF0F5 0%,#F4A9C1 100%)', bar:'#F4A9C1'},
+  money:{c:'lt', bg:'linear-gradient(165deg,#DDF2F7 0%,#9FD8E8 100%)', o1:'#FFFFFF', o2:'#F2C3AE', grad:'linear-gradient(100deg,#0E2434 0%,#145066 100%)'},
+  memory:{c:'dk', bg:'linear-gradient(165deg,#0B2130 0%,#1D3A5C 100%)', o1:'#F2C3AE', o2:'#5A4F94', grad:'linear-gradient(100deg,#FFFFFF 0%,#F2C3AE 100%)'},
+  fan:{c:'dk', bg:'linear-gradient(165deg,#3B1D52 0%,#B0507E 100%)', o1:'#F4A9C1', o2:'#F2C3AE', grad:'linear-gradient(140deg,#FFF1F6 0%,#F4A9C1 55%,#F2C3AE 100%)'},
+  outro:{c:'dk', bg:'linear-gradient(165deg,#0B2130 0%,#2F2C63 60%,#7E5596 100%)', o1:'#EE9DB7', o2:'#6EC8E4', grad:'linear-gradient(100deg,#FFE3EE 0%,#F4A9C1 50%,#C9B6F2 100%)'}
+};
+const wrIn = (i, html, tag) => `<${tag || 'div'} class="wr-in" style="--i:${i}">${html}</${tag || 'div'}>`;
+const wrNum = n => `<span data-count="${n}">${n}</span>`;
+function wrSlides(d){
+  const S = [], Y = esc(d.year);
+  const add = (k, body, extra) => S.push({k, body, extra:extra || ''});
+  add('intro', wrIn(0, `<div class="wr-year">${Y}</div>`) + wrIn(1, '<div class="wr-word">Wrapped</div>')
+    + wrIn(2, `<p class="wr-p">Every show, fancon and fan meeting you went to this year, one screen at a time.${d.later ? ` <b>${plural(d.later, 'show')}</b> still to come this year will join once ${d.later === 1 ? 'it has' : 'they have'} happened.` : ''}</p>`)
+    + wrIn(3, '<span class="wr-hint"><i></i>Tap to start</span>'),
+    '<i class="wr-spk" style="right:14%;top:18%;width:22px;height:22px"></i><i class="wr-spk" style="right:30%;top:30%"></i><i class="wr-spk" style="left:12%;bottom:16%;width:12px;height:12px"></i>');
+  const weeks = d.n >= 2 ? Math.max(1, Math.round(52 / d.n)) : 0;
+  add('count', wrIn(0, '<div class="wr-k">This year you went to</div>') + wrIn(1, `<span class="wr-big">${wrNum(d.n)}</span>`)
+    + wrIn(2, `<h2 class="wr-h">${d.n === 1 ? 'show' : 'shows'}</h2>`)
+    + wrIn(3, `<p class="wr-p">${d.artists.length ? `Across <b>${plural(d.artists.length, 'artist')}</b>` : ''}${d.days !== d.n ? ` on <b>${plural(d.days, 'day')}</b>` : ''}.${weeks && weeks <= 26 ? ` That's about one every ${weeks === 1 ? 'week' : weeks + ' weeks'}.` : ''}</p>`));
+  if (d.topX) {
+    const x = d.topX, cpl = !!d.topC, src = cpl && x.photo ? x.photo : imgSrc(x.c);
+    const ring = cpl ? `linear-gradient(140deg,${x.col},${x.col2})` : 'linear-gradient(140deg,#F4A9C1,#C9B6F2)';
+    const pos = cpl && x.photo ? x.pos : (x.c.coverPos || {x:50, y:50});
+    const face = src ? `<img src="${esc(src)}" alt="" style="object-position:${Number(pos.x) || 50}% ${Number(pos.y) || 50}%">` : `<span>${esc((x.name || '?').slice(0, 1).toUpperCase())}</span>`;
+    add('top', `<div class="wr-c wr-ctr">` + wrIn(0, `<div class="wr-k">Your No. 1 ${cpl ? 'couple' : 'artist'}</div>`)
+      + wrIn(1, `<div class="wr-face" style="--ring:${ring};--bg0:#2E2763">${face}<b class="wr-n1">#1</b></div>`)
+      + wrIn(2, `<span class="wr-mid">${esc(x.name)}</span>`)
+      + wrIn(3, `<p class="wr-p">${x.n === 1 ? 'Seen once' : `Seen <b>${x.n} times</b>`} this year${d.n > 1 ? `, ${Math.round(x.n / d.n * 100)}% of all your shows` : ''}.</p>`) + '</div>', 'raw');
+  }
+  if (d.artists.length >= 2) {
+    const top5 = d.artists.slice(0, 5), mx = top5[0].n;
+    add('rank', wrIn(0, '<div class="wr-k">Most seen this year</div>') + wrIn(1, '<h2 class="wr-h">Your top artists</h2>')
+      + `<ol class="wr-list">${top5.map((a, i) => `<li class="wr-row wr-in${i ? '' : ' top'}" style="--i:${i + 2};--w:${Math.round(a.n / mx * 100)}%"><span class="rk">${i + 1}</span><span class="nm">${esc(a.name)}</span><span class="ct">${a.n}×</span></li>`).join('')}</ol>`);
+  }
+  const mx = Math.max.apply(null, d.months), his = d.months.map((n, i) => n === mx ? i : -1).filter(i => i >= 0);
+  const mLong = i => new Date(2000, i, 1).toLocaleDateString('en-GB', {month:'long'});
+  /* a tie names every busiest month (up to three), joined with "and" */
+  const mName = his.length <= 3 ? his.map(mLong).join(' and ') : mLong(his[0]), hi = his[0];
+  const active = d.months.filter(Boolean).length;
+  add('months', wrIn(0, `<div class="wr-k">Your busiest ${his.length > 1 && his.length <= 3 ? 'months' : 'month'}</div>`) + wrIn(1, `<span class="wr-mid"${mName.length > 12 ? ' style="font-size:clamp(38px,11vw,60px)"' : ''}>${mName}</span>`)
+    + wrIn(2, `<p class="wr-p"><b>${plural(mx, 'show')}</b> ${his.length > 1 && his.length <= 3 ? 'in each' : 'in ' + mName}. You went out in ${active === 12 ? 'every single month' : plural(active, 'month')} of ${Y}.</p>`)
+    + `<div class="wr-months" role="img" aria-label="Shows each month">${d.months.map((n, i) => `<div class="wr-mo${his.indexOf(i) !== -1 ? ' hi' : ''}" style="--i:${i};--h:${mx ? Math.max(3, Math.round(n / mx * 100)) : 3}%"><span style="display:grid;align-items:end">${n ? `<b>${n}</b>` : ''}<i></i></span><small>${'JFMAMJJASOND'[i]}</small></div>`).join('')}</div>`);
+  if (d.venues.length) {
+    const v = d.venues[0];
+    add('venues', wrIn(0, '<div class="wr-k">Your second home</div>') + wrIn(1, `<span class="wr-mid" style="font-size:clamp(38px,11vw,60px)">${esc(v.name)}</span>`)
+      + wrIn(2, `<p class="wr-p">${v.n === 1 ? 'Where it all happened' : `You were here <b>${v.n} times</b>`}.</p>`)
+      + wrIn(3, `<div class="wr-tiles"><div class="wr-tile"><small>Venues</small><b>${wrNum(d.venues.length)}</b></div>${d.countries.size >= 2 ? `<div class="wr-tile"><small>Countries</small><b>${wrNum(d.countries.size)}</b></div>` : d.provinces.size ? `<div class="wr-tile"><small>${d.provinces.size === 1 ? 'Province' : 'Provinces'}</small><b>${wrNum(d.provinces.size)}</b></div>` : `<div class="wr-tile"><small>Days out</small><b>${wrNum(d.days)}</b></div>`}</div>`));
+  }
+  d.route = wmRoute(d.list);
+  if (d.route) add('route', wmBody(), 'raw');
+  if (d.cats.size >= 2) {
+    const cs = Array.from(d.cats.entries()).sort((a, b) => b[1] - a[1]), cm = cs[0][1];
+    add('types', wrIn(0, '<div class="wr-k">What you went to</div>') + wrIn(1, `<h2 class="wr-h">Mostly ${esc(catLabel(cs[0][0]).toLowerCase())}s</h2>`)
+      + `<ol class="wr-list">${cs.slice(0, 5).map(([k, n], i) => `<li class="wr-row wr-in" style="--i:${i + 2};--w:${Math.round(n / cm * 100)}%"><span class="rk">${i + 1}</span><span class="nm">${esc(catLabel(k).charAt(0) + catLabel(k).slice(1).toLowerCase())}</span><span class="ct">${n}</span></li>`).join('')}</ol>`);
+  }
+  if (d.sums.size) {
+    const tot = d.sums.get(d.cur) || 0, others = Array.from(d.sums.entries()).filter(([k]) => k !== d.cur);
+    add('money', wrIn(0, '<div class="wr-k">Spent on your year</div>') + wrIn(1, `<span class="wr-mid">${esc(moneyFmt(d.cur, tot))}</span>`)
+      + (others.length ? wrIn(2, `<p class="wr-p">${esc(others.map(([k, v]) => '+ ' + moneyFmt(k, v)).join('   '))} <small>(not converted)</small></p>`) : '')
+      + wrIn(3, `<div class="wr-tiles">${d.paid.length ? `<div class="wr-tile"><small>Average ticket</small><b>${esc(moneyFmt(d.cur, Math.round(d.paid.reduce((a, c) => a + c.price, 0) / d.paid.length)))}</b></div>` : ''}${d.dear ? `<div class="wr-tile"><small>Priciest</small><b>${esc(moneyFmt(d.cur, d.dear.price))}</b></div><div class="wr-tile wide"><small>Worth it for</small><b style="font-size:1.25rem">${esc(str(d.dear.artist))}</b></div>` : ''}</div>`));
+  }
+  if (d.note) {
+    let t = str(d.note.note).trim();
+    if (t.length > 190) t = t.slice(0, 190).replace(/\s+\S*$/, '') + '…';
+    add('memory', wrIn(0, '<div class="wr-k">A night you wrote about</div>') + wrIn(1, `<h2 class="wr-h">${esc(str(d.note.artist))}</h2>`)
+      + wrIn(2, `<p class="wr-p">${esc(fmtDate(d.note.date))}${d.note.venue ? ', ' + esc(str(d.note.venue)) : ''}</p>`)
+      + wrIn(3, `<blockquote class="wr-quote">${esc(t)}</blockquote>`));
+  }
+  const p = wrPersona(d);
+  add('fan', `<div class="wr-c wr-ctr">` + wrIn(0, '<div class="wr-k">Your fan type</div>')
+    + `<div class="wr-badge"><svg viewBox="0 0 24 24" aria-hidden="true">${WR_IC[p.ic]}</svg></div>`
+    + wrIn(2, `<span class="wr-mid" style="font-size:clamp(40px,12vw,64px)">${esc(p.t)}</span>`) + wrIn(3, `<p class="wr-p">${esc(p.p)}</p>`) + '</div>', 'raw');
+  const spent = d.sums.size ? moneyFmt(d.cur, d.sums.get(d.cur) || 0) : '';
+  add('outro', wrIn(0, `<div class="wr-k">That was your ${Y}</div>`) + wrIn(1, `<h2 class="wr-h">${d.topX ? `${esc(p.t)}, powered by ${esc(d.topX.name)}` : esc(p.t)}</h2>`)
+    + wrIn(2, `<div class="wr-tiles"><div class="wr-tile"><small>Shows</small><b>${d.n}</b></div><div class="wr-tile"><small>Artists</small><b>${d.artists.length}</b></div><div class="wr-tile"><small>Venues</small><b>${d.venues.length}</b></div><div class="wr-tile"><small>${spent ? 'Spent' : 'Days out'}</small><b>${esc(spent || String(d.days))}</b></div></div>`)
+    + wrIn(3, `<p class="wr-p">First: <b>${esc(str(d.first.artist))}</b>, ${esc(fmtDate(d.first.date))}${d.last !== d.first ? `<br>Latest: <b>${esc(str(d.last.artist))}</b>, ${esc(fmtDate(d.last.date))}` : ''}</p>`)
+    + wrIn(4, `<div class="wr-btns"><button type="button" class="btn wr-main" data-wr-share>Share my ${Y} picture</button><button type="button" class="btn wr-ghost" data-wr-again>Watch again</button></div>`));
+  return S;
+}
+function wrRender(){
+  const S = wr.slides;
+  $('#wrSlides').innerHTML = S.map((x, i) => {
+    const P = WR_PAL[x.k];
+    const st = `--bg:${P.bg};--o1:${P.o1};--o2:${P.o2};--grad:${P.grad};--bar:${P.bar || P.o1}`;
+    const body = x.extra === 'raw' ? x.body : `<div class="wr-c">${x.body}</div>`;
+    return `<section class="wr-sl ${P.c}" data-k="${x.k}" style="${st}" aria-hidden="true"><i class="wr-orb o1"></i><i class="wr-orb o2"></i>${x.extra && x.extra !== 'raw' ? x.extra : ''}${body}</section>`;
+  }).join('');
+  $('#wrBars').innerHTML = S.map(() => '<i><b></b></i>').join('');
+  $('#wrBars').style.setProperty('--dur', WR_MS + 'ms');
+}
+function wrCount(el){
+  const to = Number(el.getAttribute('data-count')) || 0;
+  if (wrReduce() || to < 2) { el.textContent = String(to); return; }
+  const t0 = performance.now(), D = 1000;
+  el.textContent = '0';
+  const step = t => { const k = Math.min(1, (t - t0) / D); el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1 && wr.open) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function wrGo(i){
+  const n = wr.slides.length;
+  wr.i = Math.max(0, Math.min(n - 1, i));
+  const sl = document.querySelectorAll('#wrSlides .wr-sl');
+  sl.forEach((el, j) => { el.classList.toggle('on', j === wr.i); el.setAttribute('aria-hidden', j === wr.i ? 'false' : 'true'); });
+  document.querySelectorAll('#wrBars b').forEach((b, j) => {
+    b.className = '';
+    if (j < wr.i) b.className = 'done';
+    else if (j === wr.i) { void b.offsetWidth; b.className = 'cur'; }
+  });
+  const cur = sl[wr.i];
+  $('#wrStage').classList.toggle('lt-now', !!cur && cur.classList.contains('lt'));
+  $('#wrStage').classList.toggle('end', wr.i === n - 1);
+  if (cur) cur.querySelectorAll('[data-count]').forEach(wrCount);
+  wmStop();
+  if (cur && wr.slides[wr.i].k === 'route') { document.querySelectorAll('#wrBars b')[wr.i].style.setProperty('--dur', Math.round(wr.d.route.total + wr.d.route.end) + 'ms'); wmPlay(cur, wr.d.route); }
+  $('#wrLive').textContent = `Screen ${wr.i + 1} of ${n}`;
+}
+function wrOpen(year){
+  const d = wrData(year);
+  if (!d.n) { toast('No shows in ' + year + ' yet.'); return; }
+  wr.year = year; wr.d = d; wr.slides = wrSlides(d); wr.open = true;
+  wrRender();
+  $('#wrTag').textContent = year + ' Wrapped';
+  const dlg = $('#wrDlg');
+  if (!dlg.open) dlg.showModal();
+  wrGo(0);
+  $('#wrClose').focus({preventScroll:true});
+}
+function wrClose(){ wr.open = false; clearTimeout(wr.holdT); const dlg = $('#wrDlg'); if (dlg.open) dlg.close(); }
+(function wrBind(){
+  const stage = $('#wrStage'), dlg = $('#wrDlg');
+  $('#wrClose').addEventListener('click', wrClose);
+  dlg.addEventListener('close', () => { wr.open = false; stage.classList.remove('held'); });
+  $('#wrBars').addEventListener('animationend', e => { if (wr.open && !wr.held && e.target.classList.contains('cur') && wr.i < wr.slides.length - 1) wrGo(wr.i + 1); });
+  const isBtn = t => !!(t && t.closest && t.closest('button, a'));
+  stage.addEventListener('pointerdown', e => {
+    if (isBtn(e.target) || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    wr.downAt = Date.now(); wr.downX = e.clientX;
+    clearTimeout(wr.holdT);
+    wr.holdT = setTimeout(() => { wr.held = true; stage.classList.add('held'); }, 220);
+  });
+  const up = e => {
+    if (!wr.downAt) return;
+    clearTimeout(wr.holdT);
+    const quick = Date.now() - wr.downAt < 300, x = wr.downX;
+    wr.downAt = 0;
+    if (wr.held) { wr.held = false; stage.classList.remove('held'); }
+    if (!quick || (e && e.type === 'pointercancel')) return;
+    const r = stage.getBoundingClientRect();
+    wrGo(x - r.left < r.width * 0.3 ? wr.i - 1 : wr.i + 1);
+  };
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('contextmenu', e => e.preventDefault());
+  dlg.addEventListener('keydown', e => {
+    if (isBtn(e.target) && (e.key === ' ' || e.key === 'Enter')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); wrGo(wr.i + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); wrGo(wr.i - 1); }
+  });
+  stage.addEventListener('click', async e => {
+    if (e.target.closest('[data-wr-again]')) { wrGo(0); return; }
+    const sb = e.target.closest('[data-wr-share]');
+    if (sb) {
+      sb.disabled = true; const label = sb.textContent; sb.textContent = 'Drawing your year…';
+      try { await openShare(await wrapCanvas(wr.year), 'my-' + wr.year + '-in-shows.png', 'My ' + wr.year + ' in shows'); }
+      catch (err) { toast("Couldn't make the picture. Try again."); }
+      finally { sb.disabled = false; sb.textContent = label; }
+    }
+  });
+})();
+
+/* ---------- Wrapped: each screen as a picture to share ----------
+   Drawn on a canvas (1080 x 1920, story size) in that screen's colours, in first person. */
+const WR_CV = {
+  intro:{bg:['#0B2130', '#25285A', '#5A4F94'], g:['#FFE3EE', '#F4A9C1', '#C9B6F2']},
+  count:{bg:['#FAD3E0', '#EEA0BA'], g:['#0E2434', '#3B3470']},
+  top:{bg:['#1E1A44', '#4A3F86'], g:['#FFFFFF', '#F4A9C1']},
+  rank:{bg:['#FBE4D6', '#F2C3AE'], g:['#0E2434', '#5A4F94']},
+  months:{bg:['#08202D', '#145066'], g:['#FFE3EE', '#F4A9C1']},
+  venues:{bg:['#E7E2FA', '#B9AFE8'], g:['#0E2434', '#4A3F86']},
+  route:{bg:['#0A2636', '#0A2636'], g:['#FFFFFF', '#F4A9C1']},
+  types:{bg:['#2A1236', '#6E3A72'], g:['#FFF0F5', '#F4A9C1']},
+  money:{bg:['#DDF2F7', '#9FD8E8'], g:['#0E2434', '#145066']},
+  memory:{bg:['#0B2130', '#1D3A5C'], g:['#FFFFFF', '#F2C3AE']},
+  fan:{bg:['#3B1D52', '#B0507E'], g:['#FFF1F6', '#F4A9C1', '#F2C3AE']}
+};
+const WR_ICV = {
+  plane:[['f', 'M10.2 20.8 12 14l-6.6 2.2L4 14.8l7-4.4V5.5a1.5 1.5 0 0 1 3 0v4.9l7 4.4-1.4 1.4L13 14l1.8 6.8-2.3-.8z']],
+  crown:[['f', 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z']],
+  heart:[['f', 'M12 21C5.4 16.6 2 13 2 8.9 2 5.9 4.3 3.6 7.1 3.6c2 0 3.8 1.1 4.9 2.8 1.1-1.7 2.9-2.8 4.9-2.8 2.8 0 5.1 2.3 5.1 5.3 0 4.1-3.4 7.7-10 12.1z']],
+  wave:[['s', 'M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13c0 4.4-3 8-7 8-3 0-4.6-1.6-6.2-4.4L2.6 14a1.6 1.6 0 0 1 2.7-1.7L8 15']],
+  globe:[['s', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z'], ['s', 'M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18']],
+  star:[['f', 'M12 1.8l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17l-6.2 3.7 1.6-7L2 9l7.1-.6z']]
+};
+/* the fan type, in first person for the picture */
+const WR_ME = {
+  'Show Traveller':d => d.countries.size + ' countries in one year. My passport worked as hard as my ticket book.',
+  'Showgoer of the Year':d => d.n + ' shows is about one every month. The venues know my face by now.',
+  'Ride or Die':d => Math.round(d.topX.n / d.n * 100) + '% of my year went to ' + d.topX.name + '. That is loyalty.',
+  'Up-Close Fan':() => 'Fancons, fan meetings and fan signs were most of my year. I like being close enough to wave.',
+  'All-Fandom Explorer':d => d.artists.length + ' different artists. My fandom has no borders.',
+  'Quality over Quantity':() => 'I picked my shows with care, and every one of them counted.'
+};
+/* line breaks for canvas text; Thai has no spaces, so words come from Intl.Segmenter where the browser has it */
+function wrLines(g, text, maxW){
+  const t = String(text || '');
+  let segs;
+  try { segs = Array.from(new Intl.Segmenter('th', {granularity:'word'}).segment(t), x => x.segment); } catch (e) { segs = t.split(/(\s+)/); }
+  const out = []; let cur = '';
+  for (const sg of segs) {
+    if (sg === '\n') { out.push(cur.trim()); cur = ''; continue; }
+    if (g.measureText(cur + sg).width > maxW && cur.trim()) { out.push(cur.trim()); cur = sg.replace(/^\s+/, ''); }
+    else cur += sg;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+function wrPara(g, text, x, y, maxW, lh, maxLines){
+  let L = wrLines(g, text, maxW);
+  if (maxLines && L.length > maxLines) { L = L.slice(0, maxLines); let l = L[maxLines - 1]; while (l.length > 1 && g.measureText(l + '…').width > maxW) l = l.slice(0, -1); L[maxLines - 1] = l + '…'; }
+  L.forEach((l, i) => g.fillText(l, x, y + i * lh));
+  return y + L.length * lh;
+}
+async function wrDraw(k){
+  const d = wr.d, P = WR_CV[k], lt = WR_PAL[k].c === 'lt';
+  const W = 1080, H = 1920, X = 96, MW = W - X * 2, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  await fontsReady();
+  const FG = lt ? '#0E2434' : '#FFFFFF', SOFT = lt ? 'rgba(14,36,52,.74)' : 'rgba(255,255,255,.78)', TILE = lt ? 'rgba(255,255,255,.45)' : 'rgba(255,255,255,.1)';
+  let bg = g.createLinearGradient(W * 0.3, 0, W * 0.7, H);
+  P.bg.forEach((c, i) => bg.addColorStop(i / Math.max(1, P.bg.length - 1), c));
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const PAL = WR_PAL[k];
+  [[W * 0.05, H * 0.25, PAL.o1], [W * 0.95, H * 0.82, PAL.o2]].forEach(([x, y, c]) => { const gl = g.createRadialGradient(x, y, 10, x, y, 620); gl.addColorStop(0, hexA(c, 0.62)); gl.addColorStop(1, hexA(c, 0)); g.fillStyle = gl; g.fillRect(0, 0, W, H); });
+  const grad = (x0, x1) => { const gg = g.createLinearGradient(x0, 0, x1, 0); P.g.forEach((c, i) => gg.addColorStop(i / Math.max(1, P.g.length - 1), c)); return gg; };
+  const font = (w, px) => { g.font = w + ' ' + px + 'px ' + FD; };
+  const kick = (t, y, c) => { font('600', 46); g.fillStyle = SOFT; g.textAlign = c ? 'center' : 'left'; g.fillText(t, c ? W / 2 : X, y); g.textAlign = 'left'; };
+  const para = (t, y, c, lines) => { font('500', 46); g.fillStyle = SOFT; g.textAlign = c ? 'center' : 'left'; const e = wrPara(g, t, c ? W / 2 : X, y, MW, 66, lines || 3); g.textAlign = 'left'; return e; };
+  const big = (t, y, px, min, c) => { const tt = fitText(g, t, MW, px, '700', FD, min); const w = g.measureText(tt).width, x0 = c ? (W - w) / 2 : X; g.fillStyle = grad(x0, x0 + Math.max(w, 10)); g.textAlign = 'left'; g.fillText(tt, x0, y); };
+  const rows = (items, y0, color) => {
+    const mx = Math.max.apply(null, items.map(r => r.n)), hgt = 132, gap = 22;
+    items.forEach((r, i) => {
+      const y = y0 + i * (hgt + gap);
+      g.fillStyle = TILE; rr(g, X, y, MW, hgt, 34); g.fill();
+      g.save(); rr(g, X, y, MW, hgt, 34); g.clip(); g.fillStyle = hexA(color, 0.34); g.fillRect(X, y, MW * r.n / mx, hgt); g.restore();
+      g.fillStyle = FG; font('700', 54); g.textAlign = 'center'; g.fillText(String(i + 1), X + 66, y + hgt / 2 + 19);
+      g.textAlign = 'right'; font('700', 48); const ct = r.ct; g.fillText(ct, X + MW - 36, y + hgt / 2 + 17); const cw = g.measureText(ct).width;
+      g.textAlign = 'left'; g.fillText(fitText(g, r.name, MW - 170 - cw - 40, i ? 48 : 56, i ? '600' : '700', FD, 30), X + 130, y + hgt / 2 + 17);
+    });
+    return y0 + items.length * (hgt + gap);
+  };
+  const tiles = (list, y0) => {
+    const tw = (MW - 24) / 2, th = 190;
+    list.forEach((t, i) => {
+      const wide = t.wide, x = wide ? X : X + (i % 2) * (tw + 24), y = y0 + Math.floor(i / 2) * (th + 24), w = wide ? MW : tw;
+      g.fillStyle = TILE; rr(g, x, y, w, th, 40); g.fill();
+      g.fillStyle = SOFT; font('600', 38); g.fillText(t.l, x + 36, y + 66);
+      g.fillStyle = FG; g.fillText(fitText(g, t.v, w - 72, 70, '700', FD, 34), x + 36, y + 146);
+    });
+  };
+  const Y = d.year, per = wrPersona(d);
+  g.textBaseline = 'alphabetic';
+  if (k === 'intro') {
+    big(Y, 1060, 380, 200);
+    g.fillStyle = FG; font('700', 170); g.fillText('Wrapped', X, 1250);
+    para('My year in shows, fancons and fan meetings.', 1360);
+  } else if (k === 'count') {
+    kick('This year I went to', 700);
+    big(String(d.n), 1160, 520, 240);
+    g.fillStyle = FG; font('700', 120); g.fillText(d.n === 1 ? 'show' : 'shows', X, 1320);
+    para([d.artists.length ? 'Across ' + plural(d.artists.length, 'artist') : '', d.days !== d.n ? 'on ' + plural(d.days, 'day') : ''].filter(Boolean).join(' ') + '.', 1430);
+  } else if (k === 'top' && d.topX) {
+    const x = d.topX, cpl = !!d.topC, src = cpl && x.photo ? x.photo : imgSrc(x.c), cx = W / 2, cy = 980, rad = 300;
+    kick('My No. 1 ' + (cpl ? 'couple' : 'artist'), 580, true);
+    const rg = g.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad); rg.addColorStop(0, cpl ? x.col : '#F4A9C1'); rg.addColorStop(1, cpl ? x.col2 : '#C9B6F2');
+    g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, rad + 18, 0, Math.PI * 2); g.fill();
+    g.save(); g.beginPath(); g.arc(cx, cy, rad - 4, 0, Math.PI * 2); g.clip(); g.fillStyle = '#123447'; g.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+    const im = await loadImg(src);
+    if (im) drawCover(g, im, cx - rad, cy - rad, rad * 2, rad * 2, cpl && x.photo ? x.pos : x.c.coverPos);
+    else { g.fillStyle = '#fff'; font('700', 260); g.textAlign = 'center'; g.fillText((x.name || '?').slice(0, 1).toUpperCase(), cx, cy + 92); g.textAlign = 'left'; }
+    g.restore();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(cx + 222, cy + 214, 84, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#0E2434'; font('700', 64); g.textAlign = 'center'; g.fillText('#1', cx + 222, cy + 237); g.textAlign = 'left';
+    big(x.name, 1480, 150, 70, true);
+    para((x.n === 1 ? 'Seen once' : 'Seen ' + x.n + ' times') + ' this year' + (d.n > 1 ? ', ' + Math.round(x.n / d.n * 100) + '% of all my shows.' : '.'), 1580, true);
+  } else if (k === 'rank') {
+    kick('Most seen in ' + Y, 560);
+    g.fillStyle = FG; font('700', 112); g.fillText('My top artists', X, 700);
+    rows(d.artists.slice(0, 5).map(a => ({name:a.name, n:a.n, ct:a.n + '×'})), 800, '#EE6F98');
+  } else if (k === 'months') {
+    const mx = Math.max.apply(null, d.months), his = d.months.map((n, i) => n === mx ? i : -1).filter(i => i >= 0);
+    const ml = i => new Date(2000, i, 1).toLocaleDateString('en-GB', {month:'long'});
+    const nm = his.length <= 3 ? his.map(ml).join(' and ') : ml(his[0]);
+    kick('My busiest ' + (his.length > 1 && his.length <= 3 ? 'months' : 'month'), 560);
+    big(nm, 740, 170, 80);
+    const active = d.months.filter(Boolean).length;
+    para(plural(mx, 'show') + (his.length > 1 && his.length <= 3 ? ' in each' : ' in ' + nm) + '. I went out in ' + (active === 12 ? 'every single month' : plural(active, 'month')) + ' of ' + Y + '.', 860);
+    const top = 1100, bot = 1640, gap = 14, bw = (MW - gap * 11) / 12;
+    d.months.forEach((n, i) => {
+      const h = Math.max(16, (bot - top) * (mx ? n / mx : 0)), x = X + i * (bw + gap), hi = his.indexOf(i) !== -1;
+      if (hi) { const vg = g.createLinearGradient(0, bot - h, 0, bot); P.g.forEach((c, j) => vg.addColorStop(j / Math.max(1, P.g.length - 1), c)); g.fillStyle = vg; } else g.fillStyle = 'rgba(255,255,255,.18)';
+      rr(g, x, bot - h, bw, h, Math.min(16, h / 2)); g.fill();
+      g.textAlign = 'center';
+      if (n) { g.fillStyle = FG; font('700', 40); g.fillText(String(n), x + bw / 2, bot - h - 18); }
+      g.fillStyle = hi ? FG : SOFT; font('600', 36); g.fillText('JFMAMJJASOND'[i], x + bw / 2, bot + 56);
+      g.textAlign = 'left';
+    });
+  } else if (k === 'venues' && d.venues.length) {
+    const v = d.venues[0];
+    kick('My second home', 760);
+    g.font = '700 130px ' + FD;
+    const L = wrLines(g, v.name, MW).slice(0, 2);
+    L.forEach((l, i) => big(l, 920 + i * 140, 130, 64));
+    const y = 920 + (L.length - 1) * 140;
+    para(v.n === 1 ? 'Where it all happened.' : 'I was here ' + v.n + ' times.', y + 110);
+    tiles([{l:'Venues', v:String(d.venues.length)},
+      d.countries.size >= 2 ? {l:'Countries', v:String(d.countries.size)} : d.provinces.size ? {l:d.provinces.size === 1 ? 'Province' : 'Provinces', v:String(d.provinces.size)} : {l:'Days out', v:String(d.days)}], y + 200);
+  } else if (k === 'route' && d.route) {
+    const R = d.route, V = {w:W, h:H, l:120, r:120, t:560, b:640};
+    wmPaint(g, V, R, {cam:wmFit([].concat(...R.legs.map(l => l.pts)), V, 160), all:true}, 2.6);
+    const sh = g.createLinearGradient(0, 0, 0, H);
+    [[0, .92], [.2, .7], [.32, 0], [.64, 0], [.76, .8], [1, .95]].forEach(([p, a]) => sh.addColorStop(p, 'rgba(5,18,28,' + a + ')'));
+    g.fillStyle = sh; g.fillRect(0, 0, W, H);
+    kick('My ' + Y + ' on the map', 230);
+    big(wmFmt(R.airKm + R.carKm) + ' km', 400, 190, 90);
+    para(R.countries.size > 1 ? R.countries.size + ' countries, all for the shows I love.' : 'All for the shows I love.', 490);
+    tiles(wmTiles(R), 1360);
+  } else if (k === 'types') {
+    const cs = Array.from(d.cats.entries()).sort((a, b) => b[1] - a[1]);
+    const cap = t => t.charAt(0) + t.slice(1).toLowerCase();
+    kick('What I went to', 560);
+    g.fillStyle = FG; g.fillText(fitText(g, 'Mostly ' + catLabel(cs[0][0]).toLowerCase() + 's', MW, 112, '700', FD, 60), X, 700);
+    rows(cs.slice(0, 5).map(([c, n]) => ({name:cap(catLabel(c)), n, ct:String(n)})), 800, '#F4A9C1');
+  } else if (k === 'money' && d.sums.size) {
+    const tot = d.sums.get(d.cur) || 0, others = Array.from(d.sums.entries()).filter(([c]) => c !== d.cur);
+    kick('Spent on my ' + Y, 700);
+    big(moneyFmt(d.cur, tot), 900, 190, 90);
+    let y = 1000;
+    if (others.length) { para(others.map(([c, v]) => '+ ' + moneyFmt(c, v)).join('   ') + ' (not converted)', y); y += 90; }
+    const T = [];
+    if (d.paid.length) T.push({l:'Average ticket', v:moneyFmt(d.cur, Math.round(d.paid.reduce((a, c) => a + c.price, 0) / d.paid.length))});
+    if (d.dear) { T.push({l:'Priciest', v:moneyFmt(d.cur, d.dear.price)}); T.push({l:'Worth it for', v:str(d.dear.artist), wide:true}); }
+    tiles(T, y + 30);
+  } else if (k === 'memory' && d.note) {
+    let t = str(d.note.note).trim();
+    kick('A night I wrote about', 640);
+    g.fillStyle = FG; g.fillText(fitText(g, str(d.note.artist), MW, 112, '700', FD, 56), X, 780);
+    para(fmtDate(d.note.date) + (d.note.venue ? ', ' + str(d.note.venue) : ''), 870, false, 2);
+    font('500', 56);
+    const L = wrLines(g, t, MW - 120).slice(0, 9), bh = L.length * 84 + 110, by = 1020;
+    g.fillStyle = TILE; rr(g, X, by, MW, bh, 48); g.fill();
+    g.fillStyle = hexA(PAL.o1, 1); g.font = '700 220px Georgia, serif'; g.fillText('\u201C', X + 20, by + 70);
+    g.fillStyle = FG; font('500', 56);
+    if (wrLines(g, t, MW - 120).length > 9) { let l = L[8]; while (l.length > 1 && g.measureText(l + '…').width > MW - 120) l = l.slice(0, -1); L[8] = l + '…'; }
+    L.forEach((l, i) => g.fillText(l, X + 60, by + 112 + i * 84));
+  } else if (k === 'fan') {
+    const cx = W / 2, cy = 940, rad = 240;
+    kick('My fan type', 550, true);
+    g.fillStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.arc(cx, cy, rad + 34, 0, Math.PI * 2); g.fill();
+    const bgr = g.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad); P.g.forEach((c, i) => bgr.addColorStop(i / Math.max(1, P.g.length - 1), c));
+    g.fillStyle = bgr; g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.fill();
+    const sc = 230 / 24;
+    g.save(); g.translate(cx - 12 * sc, cy - 12 * sc); g.scale(sc, sc); g.fillStyle = '#0E2434'; g.strokeStyle = '#0E2434'; g.lineWidth = 2; g.lineCap = 'round'; g.lineJoin = 'round';
+    (WR_ICV[per.ic] || WR_ICV.star).forEach(([m, pth]) => { const p2 = new Path2D(pth); if (m === 'f') g.fill(p2); else g.stroke(p2); });
+    g.restore();
+    big(per.t, 1380, 140, 64, true);
+    para(WR_ME[per.t] ? WR_ME[per.t](d) : per.p, 1490, true, 4);
+  }
+  g.textAlign = 'center'; g.fillStyle = SOFT; font('700', 30);
+  g.fillText(Y + ' WRAPPED  ·  CONCERT & EVENT LOG', W / 2, H - 90);
+  g.textAlign = 'left';
+  return cv;
+}
+(function wrShareBind(){
+  const stage = $('#wrStage');
+  const release = () => { if (wr.open && wr.held) { wr.held = false; stage.classList.remove('held'); } };
+  $('#shareDlg').addEventListener('close', release);
+  $('#wrShare').addEventListener('click', async e => {
+    const b = e.currentTarget, sl = wr.slides[wr.i];
+    if (!sl || !wr.d) return;
+    wr.held = true; stage.classList.add('held');
+    b.disabled = true;
+    try {
+      const cv = sl.k === 'outro' ? await wrapCanvas(wr.year) : await wrDraw(sl.k);
+      await openShare(cv, 'wrapped-' + wr.year + '-' + sl.k + '.png', 'My ' + wr.year + ' Wrapped');
+    } catch (err) { release(); toast("Couldn't make the picture. Try again."); }
+    finally { b.disabled = false; }
+  });
+})();
+
 /* ---------- spending summary ---------- */
 const spendState = {mode:'year', year:'all', open:null};
 const curOf = c => CURRENCIES.some(x => x.k === c.currency) ? c.currency : 'THB';
@@ -2463,7 +3099,7 @@ function renderSpend(all){
   const main = $('#main');
   const withPay = all.filter(c => c.paid === 'paid' || c.paid === 'free' || c.paid === 'lucky');
   if (!withPay.length) {
-    main.innerHTML = '<section class="spend"><p class="status">No ticket prices yet. Open a ticket, tap Edit, then pick Free, Paid or Lucky Draw under Ticket.</p></section>';
+    main.innerHTML = '<section class="spend"><p class="status">No ticket prices yet. Open a ticket, tap Edit, then pick Free, Paid or Lucky Draw under Ticket.</p>' + wrapCardHTML() + '</section>';
     return;
   }
   const pricedAll = withPay.filter(priced), spentAll = withPay.filter(hasSpend);
@@ -3722,6 +4358,250 @@ async function geoAll(){
 const MK = 3000, MR = Math.PI / 180;
 const projX = lng => MK * lng * MR;
 const projY = lat => -MK * Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, lat)) * MR / 2));
+/* ---------- Wrapped: the year on a map, like the screen on a plane ----------
+   Stops are the year's venues in date order. A leg inside one country goes by car, a leg across a border by plane.
+   Trips abroad start and end at home (the Thai province with the most shows), and two trips abroad more than
+   10 days apart pass through home in between. Distances are straight lines. The canvas has its own clock, so
+   holding the screen pauses the trip too. */
+const WM_W = 2 * Math.PI * MK, WM_HEAD = 'The year on the map';
+const wmKm = (a, b) => { const r = MR, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(h))); };
+const wmDays = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
+const wmFmt = n => (n < 10 ? Math.max(0.1, Math.round(n * 10) / 10) : Math.round(n)).toLocaleString('en-US');
+function wmRoute(list){
+  const raw = [];
+  for (const c of list) {
+    const L = getLoc(c);
+    if (!L) continue;
+    const p = placeOf(L.lat, L.lng), th = p.country === 'Thailand';
+    const first = str(c.place).split(',')[0].trim();
+    raw.push({lat:L.lat, lng:L.lng, country:p.country || first || '?', th, prov:p.province, name:th ? p.province : (first || p.country || str(c.venue)), shows:[c], from:c.date, to:c.date});
+  }
+  if (!raw.length) return null;
+  /* home: the Thai province with the most shows, this year first, then of all time */
+  const tally = cs => { const m = new Map(); cs.forEach(c => { const L = getLoc(c), p = L && placeOf(L.lat, L.lng); if (p && p.country === 'Thailand' && p.province) { const e = m.get(p.province) || {n:0, lat:L.lat, lng:L.lng}; e.n++; m.set(p.province, e); } }); return Array.from(m.entries()).sort((a, b) => b[1].n - a[1].n)[0]; };
+  const h = tally(list) || tally(store.items.filter(c => !isUpcoming(c)));
+  const home = () => { const bkk = !h || h[0] === 'Bangkok'; return {lat:bkk ? 13.7563 : h[1].lat, lng:bkk ? 100.5018 : h[1].lng, country:'Thailand', th:true, name:h ? h[0] : 'Bangkok', home:true, shows:[]}; };
+  const st = [];
+  if (!raw[0].th) st.push(home());
+  for (const s of raw) {
+    const l = st[st.length - 1];
+    if (l && !l.home && l.country === s.country && wmKm(l, s) < 1.5 && (s.th || wmDays(l.to, s.from) <= 10)) { l.shows.push(s.shows[0]); l.to = s.to; continue; }
+    if (l && !l.home && !l.th && !s.th && wmDays(l.to, s.from) > 10) st.push(home());
+    st.push(s);
+  }
+  if (!st[st.length - 1].th) st.push(home());
+  const mid = projX(st.find(s => s.th) ? st.find(s => s.th).lng : st[0].lng);
+  st.forEach(s => { s.X = projX(s.lng); if (s.X < mid - WM_W / 2) s.X += WM_W; else if (s.X > mid + WM_W / 2) s.X -= WM_W; s.Y = projY(s.lat); });
+  const legs = [];
+  for (let i = 1; i < st.length; i++) {
+    const a = st[i - 1], b = st[i], km = wmKm(a, b);
+    if (km < 0.2) continue;
+    const same = a.name === b.name, nm = s => (same && s.shows[0] && str(s.shows[0].venue).split(',')[0].trim()) || s.name;
+    legs.push({a, b, an:nm(a), bn:nm(b), km, air:a.country !== b.country, pts:wmPath(a, b, a.country !== b.country)});
+  }
+  if (!legs.length) return null;
+  /* time for each leg; a very full year speeds up so the whole trip stays under half a minute */
+  legs.forEach(l => { l.ms = l.air ? 3000 : 1900; });
+  const sum = legs.reduce((n, l) => n + l.ms, 0), f = Math.min(1, 26000 / sum);
+  legs.forEach(l => { l.ms *= f; });
+  const countries = new Set(st.map(s => s.country));
+  return {stops:st, legs, total:sum * f, end:5000, countries,
+    airKm:legs.filter(l => l.air).reduce((n, l) => n + l.km, 0), carKm:legs.filter(l => !l.air).reduce((n, l) => n + l.km, 0), flights:legs.filter(l => l.air).length, drives:legs.filter(l => !l.air).length};
+}
+/* a flight follows the great circle, a drive bends a little; both as points on the map */
+function wmPath(a, b, air){
+  const N = 60, out = [];
+  if (!air) {
+    const dx = b.X - a.X, dy = b.Y - a.Y, cx = (a.X + b.X) / 2 - dy * 0.16, cy = (a.Y + b.Y) / 2 + dx * 0.16;
+    for (let i = 0; i <= N; i++) { const t = i / N, u = 1 - t; out.push([u * u * a.X + 2 * u * t * cx + t * t * b.X, u * u * a.Y + 2 * u * t * cy + t * t * b.Y]); }
+    return out;
+  }
+  const v = s => { const la = s.lat * MR, lo = s.lng * MR; return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)]; };
+  const A = v(a), B = v(b), w = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]))) || 1e-6;
+  let px = a.X;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, p = Math.sin((1 - t) * w) / Math.sin(w), q = Math.sin(t * w) / Math.sin(w), x = p * A[0] + q * B[0], y = p * A[1] + q * B[1], z = p * A[2] + q * B[2];
+    let X = MK * Math.atan2(y, x);
+    while (X < px - WM_W / 2) X += WM_W;
+    while (X > px + WM_W / 2) X -= WM_W;
+    px = X; out.push([X, projY(Math.asin(z) / MR)]);
+  }
+  return out;
+}
+let WMGEO = null;
+function wmGeo(){
+  if (WMGEO) return WMGEO;
+  const md = mapData(), box = d => { const n = d.match(/-?\d+(?:\.\d+)?/g).map(Number), b = [Infinity, Infinity, -Infinity, -Infinity]; for (let i = 0; i + 1 < n.length; i += 2) { b[0] = Math.min(b[0], n[i]); b[2] = Math.max(b[2], n[i]); b[1] = Math.min(b[1], n[i + 1]); b[3] = Math.max(b[3], n[i + 1]); } return b; };
+  /* a country over the 180 degree line (Russia, Fiji) is drawn in one piece instead of as a stripe around the world */
+  const whole = d => { let px = null, sh = 0; return d.replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g, (m, c, x, y) => { x = Number(x); if (c === 'M') { sh = 0; } else if (x + sh - px > WM_W / 2) sh -= WM_W; else if (px - x - sh > WM_W / 2) sh += WM_W; px = x + sh; return c + px + ' ' + y; }); };
+  const mk = w => { let d = typeof w === 'string' ? w : w.d; const b0 = box(d); if (b0[2] - b0[0] > WM_W / 2) d = whole(d); return {n:w.n || '', p:new Path2D(d), b:box(d)}; };
+  WMGEO = {world:md.world.map(mk), prov:md.prov.map(mk), dist:(md.dist || []).map(mk)};
+  return WMGEO;
+}
+/* the camera that shows these points inside the free part of the picture */
+function wmFit(pts, V, maxK){
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  pts.forEach(([x, y]) => { x1 = Math.min(x1, x); x2 = Math.max(x2, x); y1 = Math.min(y1, y); y2 = Math.max(y2, y); });
+  const k = Math.min((V.w - V.l - V.r) / Math.max(x2 - x1, 0.01), (V.h - V.t - V.b) / Math.max(y2 - y1, 0.01), maxK);
+  return {cx:(x1 + x2) / 2, cy:(y1 + y2) / 2, k};
+}
+const wmMix = (a, b, t) => { const k = a.k * Math.pow(b.k / a.k, t), s = Math.abs(b.k - a.k) < 1e-6 * a.k ? t : (1 / a.k - 1 / k) / (1 / a.k - 1 / b.k); return {cx:a.cx + (b.cx - a.cx) * s, cy:a.cy + (b.cy - a.cy) * s, k}; };
+const wmEase = t => { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+/* V: size and free area; u: size of one screen pixel in canvas units; st: {cam, done legs, leg, p, all} */
+function wmPaint(g, V, R, st, u){
+  const geo = wmGeo(), cam = st.cam, k = cam.k, ox = V.l + (V.w - V.l - V.r) / 2 - cam.cx * k, oy = V.t + (V.h - V.t - V.b) / 2 - cam.cy * k;
+  const vx1 = -ox / k, vx2 = (V.w - ox) / k, vy1 = -oy / k, vy2 = (V.h - oy) / k;
+  g.fillStyle = '#0A2636'; g.fillRect(0, 0, V.w, V.h);
+  const SX = x => x * k + ox, SY = y => y * k + oy;
+  /* grid every 10 degrees */
+  if (k < 1.5) { g.strokeStyle = 'rgba(160,215,235,.08)'; g.lineWidth = u; g.beginPath(); const deg = k * MK * 10 * MR / u < 34 ? 30 : 10, st10 = MK * deg * MR; for (let x = Math.ceil(vx1 / st10) * st10; x < vx2; x += st10) { g.moveTo(SX(x), 0); g.lineTo(SX(x), V.h); } for (let la = deg === 30 ? -60 : -80; la <= 80; la += deg) { const y = SY(projY(la)); if (y > 0 && y < V.h) { g.moveTo(0, y); g.lineTo(V.w, y); } } g.stroke(); }
+  const layer = (fs, fill, line, lw) => {
+    for (const sh of [-WM_W, 0, WM_W]) {
+      if (vx2 < -WM_W + sh || vx1 > WM_W + sh) continue;
+      g.save(); g.translate(ox + sh * k, oy); g.scale(k, k);
+      for (const f of fs) {
+        if (f.b[2] + sh < vx1 || f.b[0] + sh > vx2 || f.b[3] < vy1 || f.b[1] > vy2) continue;
+        const c = fill && fill(f); if (c) { g.fillStyle = c; g.fill(f.p); }
+        if (line) { g.strokeStyle = line; g.lineWidth = lw * u / k; g.stroke(f.p); }
+      }
+      g.restore();
+    }
+  };
+  g.lineJoin = 'round';
+  layer(geo.world, f => (R.countries.has(f.n) ? '#54486F' : '#1C4458'), 'rgba(150,205,225,.28)', 0.8);
+  const far = k < 0.5;
+  layer(geo.prov, () => '#54486F', far ? '#54486F' : 'rgba(214,196,244,.3)', 0.8);
+  if (k > 8) layer(geo.dist, null, 'rgba(214,196,244,.16)', 0.8);
+  const line = (pts, from, to) => { const n = pts.length - 1, a = from * n, b = to * n; g.beginPath(); const at = q => { const i = Math.min(n - 1, Math.floor(q)), r = q - i; return [SX(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r), SY(pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r)]; }; g.moveTo(...at(a)); for (let i = Math.floor(a) + 1; i < b; i++) g.lineTo(SX(pts[i][0]), SY(pts[i][1])); const e = at(b); g.lineTo(...e); return e; };
+  g.lineCap = 'round';
+  const trail = (l, p, dim) => {
+    if (p <= 0) return;
+    if (!dim) { line(l.pts, 0, p); g.strokeStyle = l.air ? 'rgba(244,169,193,.24)' : 'rgba(242,195,174,.24)'; g.lineWidth = 9 * u; g.stroke(); }
+    line(l.pts, 0, p); g.strokeStyle = l.air ? '#F4A9C1' : '#F2C3AE'; g.globalAlpha = dim ? 0.5 : 1; g.lineWidth = (dim ? 1.8 : 3) * u; g.stroke(); g.globalAlpha = 1;
+  };
+  R.legs.forEach((l, i) => { if (st.all || i < st.i) trail(l, 1, !st.all); });
+  const L = st.all ? null : R.legs[st.i];
+  if (L) { line(L.pts, 0, 1); g.setLineDash([2 * u, 8 * u]); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2 * u; g.stroke(); g.setLineDash([]); trail(L, st.p, false); }
+  /* places */
+  const dot = (s, r) => { const x = SX(s.X), y = SY(s.Y); g.beginPath(); g.arc(x, y, r * u, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(x, y, r * 0.5 * u, 0, Math.PI * 2); g.fillStyle = '#C2557A'; g.fill(); };
+  const boxes = [];
+  const label = s => {
+    g.font = '700 ' + 15 * u + 'px ' + FD;
+    const w = g.measureText(s.name).width, x = SX(s.X), y = SY(s.Y);
+    for (const [lx, ly] of [[x + 12 * u, y + 5 * u], [x - 12 * u - w, y + 5 * u], [x - w / 2, y - 14 * u], [x - w / 2, y + 26 * u]]) {
+      const b = [lx - 4 * u, ly - 15 * u, lx + w + 4 * u, ly + 6 * u];
+      if (b[0] < 6 * u || b[2] > V.w - 6 * u) continue;
+      if (boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+      boxes.push(b); g.lineWidth = 4 * u; g.strokeStyle = 'rgba(8,30,44,.9)'; g.strokeText(s.name, lx, ly); g.fillStyle = '#fff'; g.fillText(s.name, lx, ly); return;
+    }
+  };
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  if (st.all) {
+    R.stops.forEach(s => dot(s, 4.5));
+    const seen = new Set();
+    /* far places first: they are the trips worth reading */
+    R.stops.slice().sort((a, b) => a.th - b.th).forEach(s => { const key = s.th && k < 3 && R.countries.size > 1 ? 'Thailand' : s.name; if (seen.has(key)) return; seen.add(key); label({X:s.X, Y:s.Y, name:key}); });
+    return;
+  }
+  R.stops.forEach(s => { if (s !== L.a && s !== L.b && k > 3) dot(s, 3.5); });
+  dot(L.a, 6);
+  const pop = Math.max(0, Math.min(1, (st.p - 0.96) / 0.04));
+  if (pop > 0 && pop < 1.01) { g.beginPath(); g.arc(SX(L.b.X), SY(L.b.Y), (8 + 16 * pop) * u, 0, Math.PI * 2); g.fillStyle = 'rgba(244,169,193,' + 0.4 * (1.15 - pop) + ')'; g.fill(); }
+  dot(L.b, 6);
+  if (L.an !== L.bn) { label({X:L.a.X, Y:L.a.Y, name:L.an}); label({X:L.b.X, Y:L.b.Y, name:L.bn}); }
+  /* the vehicle, pointing along the way */
+  const n = L.pts.length - 1, q = Math.min(n - 0.001, st.p * n), i = Math.floor(q), A = L.pts[i], B = L.pts[i + 1], x = SX(A[0] + (B[0] - A[0]) * (q - i)), y = SY(A[1] + (B[1] - A[1]) * (q - i)), ang = Math.atan2(B[1] - A[1], B[0] - A[0]) + Math.PI / 2;
+  (L.air ? wmPlane : wmCar)(g, x, y, ang, u, st.p);
+}
+const WM_PLANE = 'M0-30C2.6-30 4-25 4-20V-9L27 7V12.500L4 5.500V17L11 23V26.500L0 23.500L-11 26.500V23L-4 17V5.500L-27 12.500V7L-4-9V-20C-4-25-2.600-30 0-30Z';
+function wmPlane(g, x, y, a, u, p){
+  const up = Math.sin(Math.PI * Math.max(0, Math.min(1, p))), s = u * (0.72 + 0.34 * up), P = new Path2D(WM_PLANE);
+  g.save(); g.translate(x + 9 * up * u, y + 15 * up * u); g.rotate(a); g.scale(s * 0.94, s * 0.94); g.fillStyle = 'rgba(3,14,22,.38)'; g.fill(P); g.restore();
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); g.fillStyle = '#fff'; g.fill(P);
+  g.fillStyle = '#EE9DB7'; g.fill(new Path2D('M-4 17L-11 23V26.500L0 23.500L11 26.500V23L4 17ZM27 7V12.500L20 10.400V2.200ZM-27 7V12.500L-20 10.400V2.200Z'));
+  g.fillStyle = '#15354A'; g.fill(new Path2D('M-2.800-21.500C-2-24.500 2-24.500 2.800-21.500L2.200-19.500H-2.200Z')); g.restore();
+}
+function wmCar(g, x, y, a, u){
+  const s = u * 0.92;
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s);
+  g.fillStyle = 'rgba(3,14,22,.4)'; rr(g, -11, -19, 26, 44, 9); g.fill();
+  g.fillStyle = '#0B1C28'; [[-14, -14], [10, -14], [-14, 8], [10, 8]].forEach(([wx, wy]) => { rr(g, wx, wy, 4, 9, 2); g.fill(); });
+  g.fillStyle = '#EE6F98'; rr(g, -12, -22, 24, 44, 8); g.fill();
+  g.fillStyle = '#15354A'; g.fill(new Path2D('M-9.500-9C-6-12.500 6-12.500 9.500-9L7.500-2.500H-7.500ZM-8 15.500C-5 17.500 5 17.500 8 15.500L7 11H-7ZM-10-6L-8.600-1V9.500L-10 13ZM10-6L8.600-1V9.500L10 13Z'));
+  g.fillStyle = '#F7A9C2'; rr(g, -7.5, -2, 15, 12.5, 3); g.fill();
+  g.fillStyle = '#FFF3C9'; rr(g, -10, -21.500, 5.500, 3.500, 1.500); g.fill(); rr(g, 4.500, -21.500, 5.500, 3.500, 1.500); g.fill();
+  g.fillStyle = '#C8234F'; rr(g, -10, 19, 5.500, 2.500, 1); g.fill(); rr(g, 4.500, 19, 5.500, 2.500, 1); g.fill();
+  g.restore();
+}
+const WM_IC = {
+  air:'<svg viewBox="-32 -32 64 64" aria-hidden="true"><path transform="rotate(90)" d="' + WM_PLANE + '" fill="currentColor"/></svg>',
+  car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 16.500H2.500A1.500 1.500 0 0 1 1 15v-2.500a2 2 0 0 1 1.600-2L6 9.800l2.600-3.500A3 3 0 0 1 11 5h4.200a3 3 0 0 1 2.300 1.100L20.500 9.800a3 3 0 0 1 2.500 3V15a1.500 1.500 0 0 1-1.500 1.500H20a2.750 2.750 0 0 1-5.500 0h-5a2.750 2.750 0 0 1-5.500 0zM8.500 9.500H12.500V7H11a1 1 0 0 0-.8.400zM14.300 9.500h3.700l-2-2.500a1 1 0 0 0-.8-.400h-.900z"/></svg>'
+};
+function wmTiles(R){
+  const t = [];
+  if (R.flights) t.push({l:'By plane', v:wmFmt(R.airKm) + ' km'});
+  if (R.drives) t.push({l:'By car', v:wmFmt(R.carKm) + ' km'});
+  if (R.countries.size > 1) { t.push({l:'Countries', v:String(R.countries.size)}); t.push({l:'Flights', v:String(R.flights)}); }
+  else t.push({l:'Stops', v:String(R.stops.filter(s => !s.home).length)});
+  return t;
+}
+const wmBody = () => `<div class="wr-map"><canvas role="img" aria-label="Map of this year's trips"></canvas>
+  <div class="wm-head"><div class="wr-k">${WM_HEAD}</div><h2 class="wr-h" data-wm="h"></h2></div>
+  <div class="wm-hud" data-wm="hud"></div></div>`;
+function wmHud(el, R, i){
+  const hud = el.querySelector('[data-wm="hud"]'), h = el.querySelector('[data-wm="h"]');
+  if (i >= R.legs.length) {
+    h.textContent = R.countries.size > 1 ? `${R.countries.size} countries, ${wmFmt(R.airKm + R.carKm)} km` : `${wmFmt(R.airKm + R.carKm)} km for the shows you love`;
+    hud.innerHTML = `<div class="wr-tiles">${wmTiles(R).map(t => `<div class="wr-tile"><small>${t.l}</small><b>${t.v}</b></div>`).join('')}</div><p class="wm-note">Straight-line distances from show to show${R.flights ? ', with trips abroad starting and ending at home' : ''}.</p>`;
+    return;
+  }
+  const l = R.legs[i], b = l.b, c = b.shows[0], src = c ? imgSrc(c) : '';
+  h.textContent = b.home ? 'Heading home' : (l.air ? 'Flying to ' : 'Driving to ') + l.bn;
+  hud.innerHTML = `<div class="wm-rt"><span>${esc(l.an)}</span>${l.air ? WM_IC.air : WM_IC.car}<span>${esc(l.bn)}</span></div>
+    <div class="wm-bar"><i></i></div>
+    <div class="wm-inf"><span>Trip ${i + 1} of ${R.legs.length}</span><span data-wm="km"></span></div>
+    <div class="wm-stop${src ? '' : ' nopic'}">${src ? `<img src="${esc(src)}" alt="">` : ''}<div><b>${c ? esc(str(c.artist) || str(c.title)) + (b.shows.length > 1 ? ` · ${b.shows.length} shows` : '') : 'Home'}</b><small>${c ? esc(fmtDate(c.date)) + (c.venue ? ', ' + esc(str(c.venue)) : '') : 'Until the next show'}</small></div></div>`;
+}
+const wmRun = {id:0};
+function wmStop(){ wmRun.id++; }
+function wmPlay(sl, R){
+  const id = ++wmRun.id, cv = sl.querySelector('canvas'), g = cv.getContext('2d');
+  let T = 0, last = 0, shown = -1, cams = null, size = '';
+  const layout = () => {
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (size === w + 'x' + h || !w) return;
+    size = w + 'x' + h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const hud = sl.querySelector('.wm-hud').offsetHeight || 190;
+    const V = {w:cv.width, h:cv.height, l:58 * dpr, r:58 * dpr, t:176 * dpr, b:(hud + 118) * dpr};
+    cams = {V, dpr, legs:R.legs.map(l => wmFit(l.pts, V, l.air ? 6 : 60)), all:wmFit([].concat(...R.legs.map(l => l.pts)), V, 60)};
+  };
+  const frame = now => {
+    if (id !== wmRun.id || !wr.open) return;
+    const dt = last ? Math.min(400, now - last) : 0; last = now;
+    if (!wr.held) T += dt;
+    if (wrReduce()) T = R.total + R.end;
+    let i = 0, t0 = 0;
+    while (i < R.legs.length && T >= t0 + R.legs[i].ms) { t0 += R.legs[i].ms; i++; }
+    if (i !== shown) { shown = i; wmHud(sl, R, i); if (!i) size = ''; }
+    layout();
+    if (cams) {
+      if (i < R.legs.length) {
+        const q = (T - t0) / R.legs[i].ms, p = wmEase((q - 0.16) / 0.7), cam = i ? wmMix(cams.legs[i - 1], cams.legs[i], wmEase(q / 0.42)) : cams.legs[0];
+        wmPaint(g, cams.V, R, {cam, i, p}, cams.dpr);
+        const km = sl.querySelector('[data-wm="km"]'), bar = sl.querySelector('.wm-bar i');
+        if (km) km.textContent = p >= 0.995 ? 'Arrived' : wmFmt(R.legs[i].km * (1 - p)) + ' km to go';
+        if (bar) bar.style.transform = `scaleX(${p})`;
+      } else {
+        const q = wrReduce() ? 1 : wmEase((T - R.total) / 1500);
+        wmPaint(g, cams.V, R, {cam:wmMix(cams.legs[cams.legs.length - 1], cams.all, q), all:true}, cams.dpr);
+        if (q >= 1) { const s = size; const again = () => { if (id !== wmRun.id || !wr.open) return; layout(); if (size !== s) requestAnimationFrame(frame); else setTimeout(again, 400); }; again(); return; }
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
 const TH_BOUNDS = {x1:projX(97.3), x2:projX(105.7), y1:projY(20.5), y2:projY(5.6)};
 let MAPDATA = null, mapNode = null, drawQueued = false, animId = 0, lastTap = 0;
 const mapState = {t:null, sel:null, w:0, h:0, places:[], clusters:[], sig:null};
@@ -4892,7 +5772,7 @@ function updateBkInfo(){
   $('#bkRestoreSec').hidden = !store.canWrite;
 }
 function openBackup(){
-  updateThemeUI(); renderSpecialPicker(); updateBkInfo(); renderBkPreview(); renderVenueInfo(); updateStoreInfo();
+  updateThemeUI(); renderSpecialPicker(); updateBkInfo(); renderBkPreview(); renderVenueInfo(); updateStoreInfo(); updateWidgetInfo();
   if (!$('#bkDlg').open) $('#bkDlg').showModal();
 }
 function renderBkPreview(){
@@ -4969,6 +5849,56 @@ async function restoreBackup(b, onProg){
   return n;
 }
 $('#moreBtn').addEventListener('click', openBackup);
+
+/* ---------- home screen widget (Claude, Android) ----------
+   The widget can't read this app's data, so the app hands it one line of text through the share sheet.
+   Shows only on a phone that has opened the app from the widget (#widget or #show=...). No seats, prices or photos are sent. */
+const WG_KEY = 'all.widget', WG_MAX = 490;
+const widgetOn = () => { try { return localStorage.getItem(WG_KEY) !== null; } catch (e) { return false; } };
+function widgetText(){
+  const today = todayStr(), dated = store.items.filter(c => isDate(c.date));
+  const byDay = (a, b) => (a.date + timeOf(a) < b.date + timeOf(b) ? -1 : 1);
+  const next = dated.filter(c => c.date >= today).sort(byDay), past = dated.filter(c => c.date < today).sort(byDay).reverse();
+  const y0 = Number(today.slice(0, 4)), years = [0, 1, 2, 3, 4].map(i => past.filter(c => Number(c.date.slice(0, 4)) === y0 - i).length);
+  const cut = (v, n) => { const t = Array.from(String(v || '').replace(/[|@~\s]+/g, ' ').trim()); if (t.length <= n) return t.join(''); const h = t.slice(0, n + 1).join(''), i = h.lastIndexOf(' '); return i > 5 ? h.slice(0, i) : t.slice(0, n).join(''); };
+  let text = `Concert Log sync ${today.replace(/-/g, '')} ${past.length}/${years.join(',')}`, sent = 0;
+  const add = c => {
+    const artist = cut(c.artist, 26), title = cut(c.title, 26);
+    const line = ` | ${c.date.slice(2).replace(/-/g, '')} ${timeOf(c).replace(':', '') || '-'} ${String(c.id).replace(/[^A-Za-z0-9]/g, '').slice(-6) || '-'} ${artist || title || 'Show'}~${artist ? title : ''}@${cut(c.venue, 18)}`;
+    if (text.length + line.length > WG_MAX) return false;
+    text += line; return true;
+  };
+  for (const c of next) { if (!add(c)) break; sent++; }
+  if (sent === next.length) for (const c of past.slice(0, 4)) if (!add(c)) break;
+  return {text, sent, next:next.length, past:past.length};
+}
+function updateWidgetInfo(){
+  const on = store.mode === 'local' && widgetOn() && !!navigator.share;
+  $('#bkWidget').hidden = !on;
+  if (!on) return;
+  const w = widgetText();
+  let at = 0;
+  try { at = Number(localStorage.getItem(WG_KEY)) || 0; } catch (e) {}
+  $('#wgInfo').textContent = (w.next ? (w.sent < w.next ? `Sends your next ${w.sent} of ${w.next} upcoming shows` : `Sends ${plural(w.next, 'upcoming show')}`) : 'Sends your show count')
+    + '. Pick Next Concert in the share sheet. Send again after you add or change a ticket. Seats, prices and photos stay in this app.' + (at ? ` Last sent: ${ymd(at)}.` : '');
+}
+$('#wgSend').addEventListener('click', async () => {
+  try { await navigator.share({text:widgetText().text}); }
+  catch (e) { if (!e || e.name !== 'AbortError') setErr($('#bkErr'), "Couldn't open the share sheet. Try again."); return; }
+  try { localStorage.setItem(WG_KEY, String(Date.now())); } catch (e) {}
+  updateWidgetInfo();
+});
+/* opened from the widget: go straight to that ticket */
+function openFromWidget(){
+  const m = /^#(?:widget|show=([A-Za-z0-9]{1,6}))$/.exec(location.hash);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!widgetOn()) try { localStorage.setItem(WG_KEY, '0'); } catch (e) {}
+  const c = m[1] && store.items.find(x => String(x.id).replace(/[^A-Za-z0-9]/g, '').slice(-6) === m[1]);
+  document.querySelectorAll('dialog[open]').forEach(d => { if (c && d.id !== 'form' && d.id !== 'formDlg') d.close(); });
+  if (c && !document.querySelector('dialog[open]')) openView(c.id);
+}
+window.addEventListener('hashchange', () => { if (store.mode === 'local') openFromWidget(); });
 $('#bkSave').addEventListener('click', async () => {
   const btn = $('#bkSave'), prog = $('#bkProg');
   if (bkState.busy) return;
@@ -5147,6 +6077,10 @@ document.addEventListener('click', e => {
   if (wy) { wrapState.year = wy.getAttribute('data-wrap-year'); render(); return; }
   const wm = e.target.closest('[data-wrap-make]');
   if (wm) { makeWrap(wm); return; }
+  const wp = e.target.closest('[data-wr-play]');
+  if (wp) { wrOpen(wp.getAttribute('data-wr-play')); return; }
+  const wl = e.target.closest('[data-wr-later]');
+  if (wl) { try { localStorage.setItem('all.wrHide', wl.getAttribute('data-wr-later')); } catch (err) {} render(); toast('Wrapped is in the Spend tab too, any time.'); return; }
   const pad = e.target.closest('[data-phadd]');
   if (pad) { suspendFormFor(pad.getAttribute('data-phadd')); return; }
   const phd = e.target.closest('[data-phdel]');
@@ -5559,6 +6493,7 @@ async function refreshVenues(){
 /* ---------- phone app: start-up ---------- */
 function afterLocalBoot(){
   if (store.mode !== 'local') return;
+  openFromWidget();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
   importGlOnce().catch(() => {}).then(() => fixCoupleColorsOnce()).catch(() => {}).then(() => fixKapookNameOnce()).catch(() => {});
   refreshVenues();
