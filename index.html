@@ -1343,7 +1343,7 @@ try { var sp = JSON.parse(localStorage.getItem('all.special') || 'null'), d = ne
       <button type="button" class="btn btn-ghost" id="bkInstallBtn">Install app on this phone</button>
     </section>
     <p class="form-err" id="bkErr" role="alert" hidden></p>
-    <p class="hint app-ver">App version JE20261226W36EL</p>
+    <p class="hint app-ver">App version JE20261226W37EL</p>
   </div>
 </dialog>
 
@@ -2785,8 +2785,8 @@ function wrSlides(d){
   if (d.route) add('route', wmBody(), 'raw');
   if (d.cats.size >= 2) {
     const cs = Array.from(d.cats.entries()).sort((a, b) => b[1] - a[1]), cm = cs[0][1];
-    add('types', wrIn(0, '<div class="wr-k">What you went to</div>') + wrIn(1, `<h2 class="wr-h">Mostly ${esc(catLabel(cs[0][0]).toLowerCase())}s</h2>`)
-      + `<ol class="wr-list">${cs.slice(0, 5).map(([k, n], i) => `<li class="wr-row wr-in" style="--i:${i + 2};--w:${Math.round(n / cm * 100)}%"><span class="rk">${i + 1}</span><span class="nm">${esc(catLabel(k).charAt(0) + catLabel(k).slice(1).toLowerCase())}</span><span class="ct">${n}</span></li>`).join('')}</ol>`);
+    add('types', wrIn(0, '<div class="wr-k">What you went to</div>') + wrIn(1, `<h2 class="wr-h">Mostly ${esc(catLabel(cs[0][0]).toUpperCase())}S</h2>`)
+      + `<ol class="wr-list">${cs.slice(0, 5).map(([k, n], i) => `<li class="wr-row wr-in" style="--i:${i + 2};--w:${Math.round(n / cm * 100)}%"><span class="rk">${i + 1}</span><span class="nm">${esc(catLabel(k).toUpperCase())}</span><span class="ct">${n}</span></li>`).join('')}</ol>`);
   }
   if (d.sums.size) {
     const tot = d.sums.get(d.cur) || 0, others = Array.from(d.sums.entries()).filter(([k]) => k !== d.cur);
@@ -3063,9 +3063,9 @@ async function wrDraw(k, o){
     tiles(wmTiles(R), 1360);
   } else if (k === 'types') {
     const cs = Array.from(d.cats.entries()).sort((a, b) => b[1] - a[1]);
-    const cap = t => t.charAt(0) + t.slice(1).toLowerCase();
+    const cap = t => t.toUpperCase();
     kick('What I went to', 560);
-    g.fillStyle = FG; g.fillText(fitText(g, 'Mostly ' + catLabel(cs[0][0]).toLowerCase() + 's', MW, 112, '700', FD, 60), X, 700);
+    g.fillStyle = FG; g.fillText(fitText(g, 'Mostly ' + catLabel(cs[0][0]).toUpperCase() + 'S', MW, 112, '700', FD, 60), X, 700);
     rows(cs.slice(0, 5).map(([c, n]) => ({name:cap(catLabel(c)), n, ct:String(n)})), 800, '#F4A9C1');
   } else if (k === 'money' && d.sums.size) {
     const tot = d.sums.get(d.cur) || 0, others = Array.from(d.sums.entries()).filter(([c]) => c !== d.cur);
